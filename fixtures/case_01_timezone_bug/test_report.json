@@ -1,0 +1,13 @@
+{
+  "run_id": "ci-20261209-001",
+  "commit": "a1b2c3d",
+  "status": "failed",
+  "summary": { "passed": 42, "failed": 1, "skipped": 0 },
+  "failures": [
+    {
+      "test": "tests/test_billing.py::test_invoice_created_at_utc",
+      "error_type": "AssertionError",
+      "message": "Expected UTC timestamp ending with 'Z' matching 2026-12-09T00:00:00Z, got '2026-12-09T08:00:00'"
+    }
+  ]
+}

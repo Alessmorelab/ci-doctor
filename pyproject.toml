@@ -1,0 +1,19 @@
+[project]
+name = "ci-doctor"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=3.66.0",
+    "pydantic>=2.14.4",
+    "rich>=15.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
