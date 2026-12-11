@@ -1,25 +1,20 @@
-[00:00:01] Starting CI runner on ubuntu-22.04
-[00:00:01] Runner env: PYTHON_VERSION=3.11.9 TZ=Asia/Shanghai
-[00:00:02] Installing dependencies via uv sync --frozen
-[00:00:05] Installed 24 packages in 2.8s
-[00:00:06] Running ruff check src/ tests/
-[00:00:07] All checks passed!
-[00:00:07] Running pytest -v
-[00:00:08] tests/test_auth.py::test_login_ok PASSED
-[00:00:08] tests/test_auth.py::test_token_refresh PASSED
-[00:00:09] tests/test_billing.py::test_calculate_tax PASSED
-[00:00:09] tests/test_billing.py::test_invoice_created_at_utc FAILED
-[00:00:10] =================================== FAILURES ===================================
-[00:00:10] _________________________ test_invoice_created_at_utc __________________________
-[00:00:10]
-[00:00:10]     def test_invoice_created_at_utc(frozen_utc_midnight):
-[00:00:10]         inv = create_invoice(amount=100)
-[00:00:10] >       assert inv["created_at"] == "2026-12-09T00:00:00Z"
-[00:00:10] E       AssertionError: assert '2026-12-09T08:00:00' == '2026-12-09T00:00:00Z'
-[00:00:10]
-[00:00:10] tests/test_billing.py:34: AssertionError
-[00:00:10] ---------------------------- Captured log call ---------------------------------
-[00:00:10] WARNING  billing.invoice:invoice.py:18 Naive datetime generated without tzinfo
-[00:00:10] =========================== short test summary info ============================
-[00:00:10] FAILED tests/test_billing.py::test_invoice_created_at_utc - AssertionError
-[00:00:11] Process exited with code 1
+diff --git a/src/billing/invoice.py b/src/billing/invoice.py
+index 8e12a91..4f90b22 100644
+--- a/src/billing/invoice.py
++++ b/src/billing/invoice.py
+@@ -1,19 +1,18 @@
+-from datetime import datetime, timezone
++from datetime import datetime
+ import logging
+ 
+ logger = logging.getLogger(__name__)
+ 
+ def create_invoice(amount: int) -> dict:
+-    now = datetime.now(timezone.utc)
+-    created_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
++    # refactor: simplify timestamp formatting
++    now = datetime.now()
++    if now.tzinfo is None:
++        logger.warning("Naive datetime generated without tzinfo")
++    created_at = now.isoformat(timespec="seconds")
+     return {"amount": amount, "created_at": created_at}
