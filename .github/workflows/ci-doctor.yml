@@ -1,0 +1,93 @@
+name: CI Doctor
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_url:
+        description: Failed GitHub Actions run URL in this repository
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+jobs:
+  resolve:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'failure' &&
+        github.event.workflow_run.path == '.github/workflows/ci.yml'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - name: Check configuration and resolve the source commit
+        id: source
+        env:
+          READY: ${{ secrets.DASHSCOPE_API_KEY != '' || secrets.LLM_API_KEY != '' }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ inputs.run_url }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$READY" != true ]]; then
+            echo 'Skipping CI Doctor. Set DASHSCOPE_API_KEY or LLM_API_KEY in repository secrets to enable diagnosis.'
+            exit 0
+          fi
+          if [[ -z "$SHA" ]]; then
+            prefix="https://github.com/$GITHUB_REPOSITORY/actions/runs/"
+            id="${RUN_URL#"$prefix"}"
+            if [[ "$RUN_URL" != "$prefix"* || ! "$id" =~ ^[1-9][0-9]{0,18}$ ]]; then
+              echo 'Expected an Actions run URL for this repository.'
+              exit 1
+            fi
+            SHA="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.head_sha')"
+          fi
+          [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+  diagnose:
+    needs: resolve
+    if: needs.resolve.outputs.sha != ''
+    # A push, PR build and manual retry can refer to the same PR head.
+    concurrency:
+      group: ci-doctor-${{ needs.resolve.outputs.sha }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Never check out a PR head or restore a cache/artifact from the failed run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+          enable-cache: false
+          python-version: "3.13"
+      - run: uv sync --locked --no-dev
+
+      - name: Diagnose and update the associated PR
+        env:
+          RUN_URL: ${{ github.event.workflow_run.html_url || inputs.run_url }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_DOCTOR_ACTIONS_TOKEN: "1"
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          PYTHON_DOTENV_DISABLED: "1"
+        run: |
+          .venv/bin/python src/cli.py \
+            --github-run-url="$RUN_URL" --repo="$GITHUB_REPOSITORY" \
+            --compact-threshold 12000 --comment-on-associated-pr

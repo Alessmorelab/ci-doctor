@@ -13,7 +13,7 @@
 ```text
 Layer 4 · 消费与展示层   src/cli.py · evals/runner.py · trace-viewer.html
                             │  消费标准事件流 AsyncIterator[AgentEvent] / events.jsonl
-Layer 3 · 业务与编排层   src/diagnosis/{tools.py, workflow.py, orchestrator.py}
+Layer 3 · 业务与编排层   src/diagnosis/{tools.py, workflow.py, orchestrator.py, github_adapter.py}
                             │  4 个只读工具 · 固定工作流基线 · 多 Job 并行 Subagent 扇出
 Layer 2 · 通用运行时内核 src/core/{loop.py, events.py, tools.py, session.py, compaction.py}
                             │  对标 pi-agent-core + SessionManager + Compaction
@@ -91,7 +91,23 @@ uv run python src/cli.py --fixture fixtures/case_02_noisy_log_oom --compact-thre
 uv run python src/cli.py --resume runs/run-xxxx/session.jsonl --task "给出最小修复代码 diff"
 ```
 
-### 4. 一键跑 Workflow vs Agent 对照评测 & 可视化回放 Trace
+### 4. 诊断 GitHub Actions 失败并预览 PR 评论
+
+在终端或本地 `.env` 配置模型密钥和 `GITHUB_TOKEN`。将下面的仓库、Run ID 和 PR 编号替换成自己的值。
+
+```bash
+uv run python src/cli.py \
+  --github-run-url https://github.com/OWNER/REPO/actions/runs/123 \
+  --repo OWNER/REPO --compact-threshold 12000 \
+  --post-pr-comment 7 --dry-run
+```
+
+- `--dry-run` 仍会读取 GitHub 并调用模型，只预览评论。去掉它会创建或更新当前账号的诊断评论。只需要诊断时，省略最后一行的两个参数。
+- 失败 Job 的元数据、日志和 diff 保存在 `runs/<run_id>/fixture/`。模型可通过四个只读工具获取其中的片段。启用前请确认这些内容可以发送给所选模型服务，避免在构建输出或代码中写入密钥。
+- 仓库的 `CI` 工作流在推送和 PR 时运行测试。为 Actions 配置 `DASHSCOPE_API_KEY` 或 `LLM_API_KEY` Secret 后，`CI Doctor` 会在 CI 失败时自动诊断。可通过仓库变量 `LLM_BASE_URL`、`LLM_MODEL` 指定服务和模型。两项密钥都未配置时会跳过诊断。
+- 也可在默认分支手动运行 `CI Doctor`，输入本仓库失败 Run 的完整 URL。诊断结果写入 Actions 任务摘要。仅在能唯一确认仍指向失败提交的开放 PR 时自动更新评论，否则使用提交 diff 并跳过评论。
+
+### 5. 一键跑 Workflow vs Agent 对照评测 & 可视化回放 Trace
 ```bash
 # 批量跑全部样本并生成 Markdown 对比报表与 Agent Trace
 uv run python evals/runner.py
