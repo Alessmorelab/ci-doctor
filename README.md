@@ -106,6 +106,7 @@ uv run python src/cli.py \
 - 失败 Job 的元数据、日志和 diff 保存在 `runs/<run_id>/fixture/`。模型可通过四个只读工具获取其中的片段。启用前请确认这些内容可以发送给所选模型服务，避免在构建输出或代码中写入密钥。
 - 仓库的 `CI` 工作流在推送和 PR 时运行测试。为 Actions 配置 `DASHSCOPE_API_KEY` 或 `LLM_API_KEY` Secret 后，`CI Doctor` 会在 CI 失败时自动诊断。可通过仓库变量 `LLM_BASE_URL`、`LLM_MODEL` 指定服务和模型。两项密钥都未配置时会跳过诊断。
 - 也可在默认分支手动运行 `CI Doctor`，输入本仓库失败 Run 的完整 URL。诊断结果写入 Actions 任务摘要。仅在能唯一确认仍指向失败提交的开放 PR 时自动更新评论，否则使用提交 diff 并跳过评论。
+- **真实线上验证案例**：[PR #1 自动诊断评论](https://github.com/Alessmorelab/ci-doctor/pull/1#issuecomment-7672907893)（故意破坏 `TokenUsage.total_tokens` 触发真实 CI 失败，`CI Doctor` 38 秒内自动定位 `src/llm/types.py` 根因并引用 4 个失败用例精确行号，同时验证了 `concurrency` 串行化与 `<!-- ci-doctor:pr-triage -->` 原地更新防刷屏）。
 
 ### 5. 一键跑 Workflow vs Agent 对照评测 & 可视化回放 Trace
 ```bash
