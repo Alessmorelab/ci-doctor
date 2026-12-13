@@ -1,12 +1,14 @@
 import argparse
 import asyncio
+import json
 import os
 import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
+from textwrap import indent
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -25,12 +27,9 @@ from diagnosis.tools import build_diagnosis_tools
 from llm.provider import DASHSCOPE_BASE_URL, LLMProvider, OpenAICompatibleProvider
 from llm.types import Message, TextDelta, TokenUsage, UsageUpdate
 
-SYNTHESIS_SYSTEM_PROMPT = """你是 CI 诊断总控汇总专家。
-你收到的输入是多个彼此独立的只读 Subagent 分别针对不同失败 CI Job 产出的精炼诊断结论。
-请整合出一份清晰的提交级总报告：
-1. 必须按原始 Job 名称分节汇报，严禁把 A Job 的日志行号或根因张冠李戴到 B Job；
-2. 给出整体修复优先级排序；
-3. 简明扼要，不重复啰嗦。"""
+SYNTHESIS_SYSTEM_PROMPT = """请根据各 CI Job 的诊断证据和影响，按修复优先级从高到低排序。
+提交归属由程序根据本地测试报告确定，不得改写或补全，也不得据此推断共同根因。
+只输出由原始 Job 名称组成的 JSON 数组，每个 Job 出现一次，不要附加说明或代码块。"""
 
 
 class JobDiagnosisResult(BaseModel):
@@ -43,6 +42,12 @@ class JobDiagnosisResult(BaseModel):
     total_tokens: int
     duration_ms: int
     stop_reason: str
+    commit: str | None = None
+
+    @field_validator("commit")
+    @classmethod
+    def normalize_commit(cls, value: str | None) -> str | None:
+        return (value or "").strip() or None
 
 
 class MultiJobOrchestrationResult(BaseModel):
@@ -53,6 +58,25 @@ class MultiJobOrchestrationResult(BaseModel):
     jobs: list[JobDiagnosisResult]
     synthesized_report: str
     synthesis_tokens: int = 0
+
+
+def _read_job_commit(job_dir: Path) -> str | None:
+    """只采信本地报告的顶层 commit，元数据不可用时仍可继续诊断。"""
+    try:
+        report = json.loads((job_dir / "test_report.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    commit = report.get("commit") if isinstance(report, dict) else None
+    return commit if isinstance(commit, str) else None
+
+
+def _commit_conclusion(results: list[JobDiagnosisResult]) -> str:
+    known = {r.commit for r in results if r.commit}
+    if len(known) > 1:
+        return "提交归属：涉及多个提交。"
+    if known and all(r.commit for r in results):
+        return "提交归属：所有 Job 来自同一提交。"
+    return "提交归属：信息不足，无法确定。"
 
 
 async def diagnose_single_job(
@@ -69,6 +93,7 @@ async def diagnose_single_job(
     - 独立 job_dir 作用域的只读工具集（防止跨 Job 误读）。
     """
     t0 = time.perf_counter()
+    commit = _read_job_commit(job_dir)
     executor = ToolExecutor(build_diagnosis_tools(job_dir))
     session = SessionManager(path=None, fixture=str(job_dir))
     loop = AgentLoop(
@@ -101,6 +126,7 @@ async def diagnose_single_job(
 
     return JobDiagnosisResult(
         job_name=job_dir.name,
+        commit=commit,
         summary=summary,
         turns=end_event.total_turns if end_event else 0,
         tool_calls=tool_calls_count,
@@ -114,18 +140,20 @@ async def synthesize_multi_job_report(
     results: list[JobDiagnosisResult],
     provider: LLMProvider,
 ) -> tuple[str, int]:
-    """主控汇总层：只接收各 Subagent 的精炼结论（不碰原始大日志），按 Job 归属输出总报告。"""
+    """程序固定提交归属和各 Job 的诊断证据，模型只建议修复顺序。"""
+    conclusion = _commit_conclusion(results)
     blocks = [
-        f"=== Job: {r.job_name} (stop_reason={r.stop_reason}, turns={r.turns}, tools={r.tool_calls}) ===\n"
-        f"{r.summary}"
+        f"=== Job: {r.job_name} (commit={r.commit or '未知'}, "
+        f"stop_reason={r.stop_reason}, turns={r.turns}, tools={r.tool_calls}) ===\n"
+        f"{indent(r.summary or '暂无诊断结论。', '> ')}"
         for r in results
     ]
+    diagnoses = "\n\n".join(blocks)
     messages = [
         Message(role="system", content=SYNTHESIS_SYSTEM_PROMPT),
         Message(
             role="user",
-            content="以下是本次提交同时失败的多个独立 CI Job 的子诊断结果，请汇总：\n\n"
-            + "\n\n".join(blocks),
+            content=f"{conclusion}\n请为以下独立 CI Job 排列修复顺序。\n\n{diagnoses}",
         ),
     ]
 
@@ -137,7 +165,20 @@ async def synthesize_multi_job_report(
         elif isinstance(chunk, UsageUpdate):
             usage = chunk.usage
 
-    return "".join(parts).strip(), usage.total_tokens
+    # 只接受已有 Job 名称的完整排列，避免模型的自由文本覆盖提交事实。
+    try:
+        order = json.loads("".join(parts))
+    except ValueError:
+        order = None
+    priority = "建议修复顺序：未获得有效排序。"
+    if (
+        results
+        and isinstance(order, list)
+        and all(isinstance(name, str) for name in order)
+        and sorted(order) == sorted(r.job_name for r in results)
+    ):
+        priority = "建议修复顺序：" + " → ".join(order)
+    return f"{conclusion}\n{priority}\n\n{diagnoses}".strip(), usage.total_tokens
 
 
 async def run_multi_job_orchestration(
