@@ -1,0 +1,9 @@
+{
+  "root_cause": "src/webhook/auth.py 的 verify_signature 将入参从原始请求字节 raw_body 改为解析后的 dict 再用 json.dumps 重新序列化，导致 JSON 空格/键序与客户端签名时的原始字节不一致，触发 SignatureMismatchError。",
+  "required_evidence": [
+    "ci.log:165",
+    "ci.log:166",
+    "ci.log:167",
+    "src/webhook/auth.py"
+  ]
+}

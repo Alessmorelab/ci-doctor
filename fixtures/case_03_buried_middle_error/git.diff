@@ -1,0 +1,21 @@
+diff --git a/src/webhook/auth.py b/src/webhook/auth.py
+index 441a0bc..9c88ef1 100644
+--- a/src/webhook/auth.py
++++ b/src/webhook/auth.py
+@@ -30,15 +30,18 @@ import hmac
+ import hashlib
++import json
+ import logging
+ 
+ logger = logging.getLogger(__name__)
+ 
+-def verify_signature(raw_body: bytes, header_sig: str, secret: str) -> bool:
+-    expected = hmac.new(secret.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
++def verify_signature(payload: dict, header_sig: str, secret: str) -> bool:
++    # cleanup: accept already-parsed dict instead of raw bytes from middleware
++    serialized = json.dumps(payload).encode("utf-8")
++    logger.warning("Verifying HMAC against re-serialized JSON instead of raw request bytes")
++    expected = hmac.new(secret.encode("utf-8"), serialized, hashlib.sha256).hexdigest()
+     if not hmac.compare_digest(expected, header_sig):
+         raise SignatureMismatchError("Webhook HMAC-SHA256 verification failed")
+     return True

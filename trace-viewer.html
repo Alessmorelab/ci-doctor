@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ci-doctor · Trace Replay Panel</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #171a23;
+    --surface-2: #1f2430;
+    --border: #2c3344;
+    --text: #e6eaf2;
+    --muted: #8f9bb3;
+    --blue: #4f8cff;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --purple: #c084fc;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f1f4f9;
+      --border: #dce2ec;
+      --text: #151922;
+      --muted: #5c677d;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --red: #dc2626;
+      --amber: #d97706;
+      --purple: #9333ea;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button, .file-label {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  button:hover, .file-label:hover {
+    border-color: var(--blue);
+  }
+  button.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  input[type="file"] { display: none; }
+
+  .dropzone {
+    border: 1.5px dashed var(--border);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 26px;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .dropzone.dragover {
+    border-color: var(--blue);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 11.5px; color: var(--muted); }
+  .kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 3px;
+    font-family: var(--mono);
+  }
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text);
+  }
+  .turn-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .turn-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    background: var(--surface-2);
+    cursor: pointer;
+    user-select: none;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .turn-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .turn-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .turn-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .turn-card.collapsed .turn-body { display: none; }
+
+  .compaction-banner {
+    border: 1px solid var(--purple);
+    background: rgba(192, 132, 252, 0.1);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-family: var(--mono);
+    color: var(--purple);
+  }
+  .assistant-text {
+    white-space: pre-wrap;
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+  }
+  .tool-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tool-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .pill-ok { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+  .pill-err { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+  .pill-warn { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+  .tool-detail {
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .tool-detail pre {
+    margin: 6px 0 0;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow-x: auto;
+    max-height: 260px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>ci-doctor Trace Replay <span class="tag">events.jsonl</span></h1>
+    <div class="controls">
+      <label class="file-label">
+        打开 events.jsonl
+        <input type="file" id="file-input" accept=".jsonl,.json,.txt" />
+      </label>
+      <button class="primary" id="sample-btn">加载内置示例 Trace（含 Compaction）</button>
+    </div>
+  </header>
+
+  <div class="dropzone" id="dropzone">
+    把任意 <code>runs/&lt;run_id&gt;/events.jsonl</code> 拖拽到这里，或点击上方按钮打开文件。
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="chart-card">
+      <div class="chart-title">
+        <span>每轮 Token 增长与 Compaction 触发点</span>
+        <span style="font-weight:400;font-size:12px;color:var(--muted)">蓝色=Input · 绿色=Output · 紫色标记=Compaction</span>
+      </div>
+      <div id="token-chart"></div>
+    </div>
+    <div id="timeline"></div>
+  </div>
+</div>
+
+<script>
+const SAMPLE_EVENTS = [
+  { type: "agent_start", run_id: "run-demo-oom", task: "诊断 case_02_noisy_log_oom CI 失败根因并给出带行号证据" },
+  { type: "turn_start", run_id: "run-demo-oom", turn_index: 1 },
+  { type: "message_update", run_id: "run-demo-oom", turn_index: 1, delta: "先读测试报告并搜索 OOM 相关日志。" },
+  { type: "tool_execution_start", run_id: "run-demo-oom", turn_index: 1, tool_call_id: "c1", name: "read_test_report", arguments: {} },
+  { type: "tool_execution_end", run_id: "run-demo-oom", turn_index: 1, tool_call_id: "c1", name: "read_test_report", output: "{\"failures\":[{\"test\":\"test_import_large_catalog_stream\",\"message\":\"exit code 137 (SIGKILL)\"}]}", is_error: false, duration_ms: 1 },
+  { type: "tool_execution_start", run_id: "run-demo-oom", turn_index: 1, tool_call_id: "c2", name: "search_log", arguments: { pattern: "OOM|SIGKILL|rss_mb", max_matches: 20 } },
+  { type: "tool_execution_end", run_id: "run-demo-oom", turn_index: 1, tool_call_id: "c2", name: "search_log", output: "L385: WARNING kernel.cgroup: Memory usage 498MiB / 512MiB\nL386: ERROR importer.runner: Worker killed by OOM killer (SIGKILL, exit code 137)\nL387: ERROR importer.runner: cache_entries=100000 rss_mb=464MiB", is_error: false, duration_ms: 3 },
+  { type: "turn_end", run_id: "run-demo-oom", turn_index: 1, usage: { input_tokens: 1450, output_tokens: 180 } },
+  { type: "turn_start", run_id: "run-demo-oom", turn_index: 2 },
+  { type: "compaction_event", run_id: "run-demo-oom", before_tokens: 2680, after_tokens: 920, first_kept_id: "e_4f90a1" },
+  { type: "message_update", run_id: "run-demo-oom", turn_index: 2, delta: "检查 git.diff 确认缓存来源。" },
+  { type: "tool_execution_start", run_id: "run-demo-oom", turn_index: 2, tool_call_id: "c3", name: "get_git_diff", arguments: {} },
+  { type: "tool_execution_end", run_id: "run-demo-oom", turn_index: 2, tool_call_id: "c3", name: "get_git_diff", output: "+_RAW_PAYLOAD_CACHE: dict[str, bytes] = {}\n+    _RAW_PAYLOAD_CACHE[f\"{batch_id}:{sku}\"] = raw_blob", is_error: false, duration_ms: 1 },
+  { type: "turn_end", run_id: "run-demo-oom", turn_index: 2, usage: { input_tokens: 1080, output_tokens: 120 } },
+  { type: "turn_start", run_id: "run-demo-oom", turn_index: 3 },
+  { type: "message_update", run_id: "run-demo-oom", turn_index: 3, delta: "根因：src/importer/batch_worker.py 引入了无界全局字典 _RAW_PAYLOAD_CACHE，导致 RSS 持续攀升至 512MiB 上限并在 ci.log:L386 触发 OOM killer (SIGKILL, exit code 137)。" },
+  { type: "turn_end", run_id: "run-demo-oom", turn_index: 3, usage: { input_tokens: 1320, output_tokens: 240 } },
+  { type: "agent_end", run_id: "run-demo-oom", stop_reason: "completed", total_turns: 3, total_usage: { input_tokens: 3850, output_tokens: 540 } }
+];
+
+function esc(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function renderTrace(events) {
+  const startEv = events.find(e => e.type === "agent_start") || {};
+  const endEv = [...events].reverse().find(e => e.type === "agent_end") || {};
+
+  const turns = new Map();
+  let currentTurn = 0;
+  let toolOk = 0, toolErr = 0, compCount = 0;
+
+  function ensureTurn(idx) {
+    if (!turns.has(idx)) {
+      turns.set(idx, { index: idx, text: "", tools: [], compactions: [], usage: { input_tokens: 0, output_tokens: 0 } });
+    }
+    return turns.get(idx);
+  }
+
+  for (const ev of events) {
+    if (ev.type === "turn_start") {
+      currentTurn = ev.turn_index;
+      ensureTurn(currentTurn);
+    } else if (ev.type === "message_update") {
+      ensureTurn(ev.turn_index).text += ev.delta || "";
+    } else if (ev.type === "compaction_event" || ev.type === "compaction") {
+      compCount++;
+      ensureTurn(currentTurn || 1).compactions.push(ev);
+    } else if (ev.type === "tool_execution_start") {
+      ensureTurn(ev.turn_index).tools.push({
+        id: ev.tool_call_id,
+        name: ev.name,
+        arguments: ev.arguments,
+        output: null,
+        is_error: false,
+        duration_ms: null
+      });
+    } else if (ev.type === "tool_execution_end") {
+      const t = ensureTurn(ev.turn_index);
+      let rec = t.tools.find(x => x.id === ev.tool_call_id);
+      if (!rec) {
+        rec = { id: ev.tool_call_id, name: ev.name, arguments: {}, output: "", is_error: false, duration_ms: 0 };
+        t.tools.push(rec);
+      }
+      rec.output = ev.output;
+      rec.is_error = !!ev.is_error;
+      rec.duration_ms = ev.duration_ms;
+      if (rec.is_error) toolErr++; else toolOk++;
+    } else if (ev.type === "turn_end") {
+      if (ev.usage) ensureTurn(ev.turn_index).usage = ev.usage;
+    }
+  }
+
+  const totalIn = endEv.total_usage?.input_tokens ?? [...turns.values()].reduce((a, t) => a + (t.usage.input_tokens || 0), 0);
+  const totalOut = endEv.total_usage?.output_tokens ?? [...turns.values()].reduce((a, t) => a + (t.usage.output_tokens || 0), 0);
+
+  document.getElementById("kpi-grid").innerHTML = `
+    <div class="kpi"><div class="kpi-label">Run ID</div><div class="kpi-val" style="font-size:14px">${esc(startEv.run_id || "—")}</div></div>
+    <div class="kpi"><div class="kpi-label">Stop Reason</div><div class="kpi-val" style="color:var(--green)">${esc(endEv.stop_reason || "running")}</div></div>
+    <div class="kpi"><div class="kpi-label">Turns</div><div class="kpi-val">${turns.size}</div></div>
+    <div class="kpi"><div class="kpi-label">Tool Calls</div><div class="kpi-val">${toolOk + toolErr} <span style="font-size:12px;color:var(--muted)">(${toolOk} ok / ${toolErr} err)</span></div></div>
+    <div class="kpi"><div class="kpi-label">Total Tokens</div><div class="kpi-val">${totalIn + totalOut}</div></div>
+    <div class="kpi"><div class="kpi-label">Compactions</div><div class="kpi-val" style="color:var(--purple)">${compCount}</div></div>
+  `;
+
+  // Render simple responsive SVG bar chart
+  const turnList = [...turns.values()].sort((a, b) => a.index - b.index);
+  const maxTok = Math.max(100, ...turnList.map(t => (t.usage.input_tokens || 0) + (t.usage.output_tokens || 0)));
+  const barW = 76, gap = 28, padL = 44, padT = 24, chartH = 110;
+  const svgW = Math.max(360, padL + turnList.length * (barW + gap) + 20);
+  let bars = "";
+  turnList.forEach((t, i) => {
+    const x = padL + i * (barW + gap);
+    const inH = Math.round(((t.usage.input_tokens || 0) / maxTok) * chartH);
+    const outH = Math.round(((t.usage.output_tokens || 0) / maxTok) * chartH);
+    const yIn = padT + chartH - inH;
+    const yOut = yIn - outH;
+    const tot = (t.usage.input_tokens || 0) + (t.usage.output_tokens || 0);
+    bars += `
+      <rect x="${x}" y="${yIn}" width="${barW}" height="${inH}" rx="4" fill="var(--blue)" opacity="0.88" />
+      <rect x="${x}" y="${yOut}" width="${barW}" height="${outH}" rx="4" fill="var(--green)" opacity="0.9" />
+      <text x="${x + barW / 2}" y="${yOut - 5}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--mono)">${tot}</text>
+      <text x="${x + barW / 2}" y="${padT + chartH + 16}" text-anchor="middle" font-size="11.5" fill="var(--text)" font-family="var(--mono)">Turn ${t.index}</text>
+    `;
+    if (t.compactions.length > 0) {
+      bars += `<text x="${x + barW / 2}" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="var(--purple)">⚡ Compact</text>`;
+    }
+  });
+  document.getElementById("token-chart").innerHTML = `
+    <svg viewBox="0 0 ${svgW} ${padT + chartH + 28}" style="width:100%;max-height:175px;display:block">
+      <line x1="${padL - 8}" y1="${padT + chartH}" x2="${svgW - 8}" y2="${padT + chartH}" stroke="var(--border)" stroke-width="1" />
+      ${bars}
+    </svg>
+  `;
+
+  // Render turn timeline
+  const timelineHtml = turnList.map(t => {
+    const compHtml = t.compactions.map(c =>
+      `<div class="compaction-banner">⚡ Compaction triggered: ${c.before_tokens} → ${c.after_tokens} est. tokens (first_kept=${esc(c.first_kept_id)})</div>`
+    ).join("");
+
+    const textHtml = t.text.trim()
+      ? `<div class="assistant-text">${esc(t.text.trim())}</div>`
+      : "";
+
+    const toolsHtml = t.tools.map(tool => {
+      const pill = tool.is_error
+        ? `<span class="pill pill-err">ERROR</span>`
+        : `<span class="pill pill-ok">OK</span>`;
+      return `
+        <details class="tool-card" ${tool.is_error ? "open" : ""}>
+          <summary class="tool-head">
+            <span>▶ <strong>${esc(tool.name)}</strong>(${esc(JSON.stringify(tool.arguments))})</span>
+            <span>${pill} <span style="color:var(--muted);margin-left:6px">${tool.duration_ms ?? 0}ms</span></span>
+          </summary>
+          <div class="tool-detail">
+            <div style="color:var(--muted)">tool_call_id: ${esc(tool.id)}</div>
+            <pre>${esc(tool.output ?? "(no output)")}</pre>
+          </div>
+        </details>
+      `;
+    }).join("");
+
+    return `
+      <div class="turn-card">
+        <div class="turn-head" onclick="this.parentElement.classList.toggle('collapsed')">
+          <div class="turn-title">Turn ${t.index} ${t.compactions.length ? '<span class="pill pill-warn">⚡ Compacted</span>' : ""}</div>
+          <div class="turn-meta">tools=${t.tools.length} · in=${t.usage.input_tokens || 0} · out=${t.usage.output_tokens || 0}</div>
+        </div>
+        <div class="turn-body">
+          ${compHtml}
+          ${textHtml}
+          ${toolsHtml}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("timeline").innerHTML = timelineHtml;
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+
+function loadJsonlText(text) {
+  const events = text
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean)
+    .map(l => JSON.parse(l));
+  renderTrace(events);
+}
+
+function handleFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => loadJsonlText(String(reader.result || ""));
+  reader.readAsText(file, "utf-8");
+}
+
+document.getElementById("file-input").addEventListener("change", e => handleFile(e.target.files[0]));
+document.getElementById("sample-btn").addEventListener("click", () => renderTrace(SAMPLE_EVENTS));
+
+const dz = document.getElementById("dropzone");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+dz.addEventListener("drop", e => {
+  e.preventDefault();
+  dz.classList.remove("dragover");
+  handleFile(e.dataTransfer.files[0]);
+});
+</script>
+</body>
+</html>

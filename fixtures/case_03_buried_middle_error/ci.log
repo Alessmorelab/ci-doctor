@@ -1,0 +1,515 @@
+[00:00:01] Starting CI runner on ubuntu-22.04 (shard 1/1)
+[00:00:02] Running pytest -v --continue-on-collection-errors
+[00:00:02] tests/test_core_001.py::test_pass PASSED
+[00:00:02] tests/test_core_002.py::test_pass PASSED
+[00:00:02] tests/test_core_003.py::test_pass PASSED
+[00:00:02] tests/test_core_004.py::test_pass PASSED
+[00:00:02] tests/test_core_005.py::test_pass PASSED
+[00:00:02] tests/test_core_006.py::test_pass PASSED
+[00:00:02] tests/test_core_007.py::test_pass PASSED
+[00:00:02] tests/test_core_008.py::test_pass PASSED
+[00:00:02] tests/test_core_009.py::test_pass PASSED
+[00:00:02] tests/test_core_010.py::test_pass PASSED
+[00:00:02] tests/test_core_011.py::test_pass PASSED
+[00:00:02] tests/test_core_012.py::test_pass PASSED
+[00:00:02] tests/test_core_013.py::test_pass PASSED
+[00:00:02] tests/test_core_014.py::test_pass PASSED
+[00:00:02] tests/test_core_015.py::test_pass PASSED
+[00:00:02] tests/test_core_016.py::test_pass PASSED
+[00:00:02] tests/test_core_017.py::test_pass PASSED
+[00:00:02] tests/test_core_018.py::test_pass PASSED
+[00:00:02] tests/test_core_019.py::test_pass PASSED
+[00:00:03] tests/test_core_020.py::test_pass PASSED
+[00:00:03] tests/test_core_021.py::test_pass PASSED
+[00:00:03] tests/test_core_022.py::test_pass PASSED
+[00:00:03] tests/test_core_023.py::test_pass PASSED
+[00:00:03] tests/test_core_024.py::test_pass PASSED
+[00:00:03] tests/test_core_025.py::test_pass PASSED
+[00:00:03] tests/test_core_026.py::test_pass PASSED
+[00:00:03] tests/test_core_027.py::test_pass PASSED
+[00:00:03] tests/test_core_028.py::test_pass PASSED
+[00:00:03] tests/test_core_029.py::test_pass PASSED
+[00:00:03] tests/test_core_030.py::test_pass PASSED
+[00:00:03] tests/test_core_031.py::test_pass PASSED
+[00:00:03] tests/test_core_032.py::test_pass PASSED
+[00:00:03] tests/test_core_033.py::test_pass PASSED
+[00:00:03] tests/test_core_034.py::test_pass PASSED
+[00:00:03] tests/test_core_035.py::test_pass PASSED
+[00:00:03] tests/test_core_036.py::test_pass PASSED
+[00:00:03] tests/test_core_037.py::test_pass PASSED
+[00:00:03] tests/test_core_038.py::test_pass PASSED
+[00:00:03] tests/test_core_039.py::test_pass PASSED
+[00:00:04] tests/test_core_040.py::test_pass PASSED
+[00:00:04] tests/test_core_041.py::test_pass PASSED
+[00:00:04] tests/test_core_042.py::test_pass PASSED
+[00:00:04] tests/test_core_043.py::test_pass PASSED
+[00:00:04] tests/test_core_044.py::test_pass PASSED
+[00:00:04] tests/test_core_045.py::test_pass PASSED
+[00:00:04] tests/test_core_046.py::test_pass PASSED
+[00:00:04] tests/test_core_047.py::test_pass PASSED
+[00:00:04] tests/test_core_048.py::test_pass PASSED
+[00:00:04] tests/test_core_049.py::test_pass PASSED
+[00:00:04] tests/test_core_050.py::test_pass PASSED
+[00:00:04] tests/test_core_051.py::test_pass PASSED
+[00:00:04] tests/test_core_052.py::test_pass PASSED
+[00:00:04] tests/test_core_053.py::test_pass PASSED
+[00:00:04] tests/test_core_054.py::test_pass PASSED
+[00:00:04] tests/test_core_055.py::test_pass PASSED
+[00:00:04] tests/test_core_056.py::test_pass PASSED
+[00:00:04] tests/test_core_057.py::test_pass PASSED
+[00:00:04] tests/test_core_058.py::test_pass PASSED
+[00:00:04] tests/test_core_059.py::test_pass PASSED
+[00:00:05] tests/test_core_060.py::test_pass PASSED
+[00:00:05] tests/test_core_061.py::test_pass PASSED
+[00:00:05] tests/test_core_062.py::test_pass PASSED
+[00:00:05] tests/test_core_063.py::test_pass PASSED
+[00:00:05] tests/test_core_064.py::test_pass PASSED
+[00:00:05] tests/test_core_065.py::test_pass PASSED
+[00:00:05] tests/test_core_066.py::test_pass PASSED
+[00:00:05] tests/test_core_067.py::test_pass PASSED
+[00:00:05] tests/test_core_068.py::test_pass PASSED
+[00:00:05] tests/test_core_069.py::test_pass PASSED
+[00:00:05] tests/test_core_070.py::test_pass PASSED
+[00:00:05] tests/test_core_071.py::test_pass PASSED
+[00:00:05] tests/test_core_072.py::test_pass PASSED
+[00:00:05] tests/test_core_073.py::test_pass PASSED
+[00:00:05] tests/test_core_074.py::test_pass PASSED
+[00:00:05] tests/test_core_075.py::test_pass PASSED
+[00:00:05] tests/test_core_076.py::test_pass PASSED
+[00:00:05] tests/test_core_077.py::test_pass PASSED
+[00:00:05] tests/test_core_078.py::test_pass PASSED
+[00:00:05] tests/test_core_079.py::test_pass PASSED
+[00:00:06] tests/test_core_080.py::test_pass PASSED
+[00:00:06] tests/test_core_081.py::test_pass PASSED
+[00:00:06] tests/test_core_082.py::test_pass PASSED
+[00:00:06] tests/test_core_083.py::test_pass PASSED
+[00:00:06] tests/test_core_084.py::test_pass PASSED
+[00:00:06] tests/test_core_085.py::test_pass PASSED
+[00:00:06] tests/test_core_086.py::test_pass PASSED
+[00:00:06] tests/test_core_087.py::test_pass PASSED
+[00:00:06] tests/test_core_088.py::test_pass PASSED
+[00:00:06] tests/test_core_089.py::test_pass PASSED
+[00:00:06] tests/test_core_090.py::test_pass PASSED
+[00:00:06] tests/test_core_091.py::test_pass PASSED
+[00:00:06] tests/test_core_092.py::test_pass PASSED
+[00:00:06] tests/test_core_093.py::test_pass PASSED
+[00:00:06] tests/test_core_094.py::test_pass PASSED
+[00:00:06] tests/test_core_095.py::test_pass PASSED
+[00:00:06] tests/test_core_096.py::test_pass PASSED
+[00:00:06] tests/test_core_097.py::test_pass PASSED
+[00:00:06] tests/test_core_098.py::test_pass PASSED
+[00:00:06] tests/test_core_099.py::test_pass PASSED
+[00:00:07] tests/test_core_100.py::test_pass PASSED
+[00:00:07] tests/test_core_101.py::test_pass PASSED
+[00:00:07] tests/test_core_102.py::test_pass PASSED
+[00:00:07] tests/test_core_103.py::test_pass PASSED
+[00:00:07] tests/test_core_104.py::test_pass PASSED
+[00:00:07] tests/test_core_105.py::test_pass PASSED
+[00:00:07] tests/test_core_106.py::test_pass PASSED
+[00:00:07] tests/test_core_107.py::test_pass PASSED
+[00:00:07] tests/test_core_108.py::test_pass PASSED
+[00:00:07] tests/test_core_109.py::test_pass PASSED
+[00:00:07] tests/test_core_110.py::test_pass PASSED
+[00:00:07] tests/test_core_111.py::test_pass PASSED
+[00:00:07] tests/test_core_112.py::test_pass PASSED
+[00:00:07] tests/test_core_113.py::test_pass PASSED
+[00:00:07] tests/test_core_114.py::test_pass PASSED
+[00:00:07] tests/test_core_115.py::test_pass PASSED
+[00:00:07] tests/test_core_116.py::test_pass PASSED
+[00:00:07] tests/test_core_117.py::test_pass PASSED
+[00:00:07] tests/test_core_118.py::test_pass PASSED
+[00:00:07] tests/test_core_119.py::test_pass PASSED
+[00:00:08] tests/test_core_120.py::test_pass PASSED
+[00:00:08] tests/test_core_121.py::test_pass PASSED
+[00:00:08] tests/test_core_122.py::test_pass PASSED
+[00:00:08] tests/test_core_123.py::test_pass PASSED
+[00:00:08] tests/test_core_124.py::test_pass PASSED
+[00:00:08] tests/test_core_125.py::test_pass PASSED
+[00:00:08] tests/test_core_126.py::test_pass PASSED
+[00:00:08] tests/test_core_127.py::test_pass PASSED
+[00:00:08] tests/test_core_128.py::test_pass PASSED
+[00:00:08] tests/test_core_129.py::test_pass PASSED
+[00:00:08] tests/test_core_130.py::test_pass PASSED
+[00:00:08] tests/test_core_131.py::test_pass PASSED
+[00:00:08] tests/test_core_132.py::test_pass PASSED
+[00:00:08] tests/test_core_133.py::test_pass PASSED
+[00:00:08] tests/test_core_134.py::test_pass PASSED
+[00:00:08] tests/test_core_135.py::test_pass PASSED
+[00:00:08] tests/test_core_136.py::test_pass PASSED
+[00:00:08] tests/test_core_137.py::test_pass PASSED
+[00:00:08] tests/test_core_138.py::test_pass PASSED
+[00:00:08] tests/test_core_139.py::test_pass PASSED
+[00:00:09] tests/test_core_140.py::test_pass PASSED
+[00:00:09] tests/test_core_141.py::test_pass PASSED
+[00:00:09] tests/test_core_142.py::test_pass PASSED
+[00:00:09] tests/test_core_143.py::test_pass PASSED
+[00:00:09] tests/test_core_144.py::test_pass PASSED
+[00:00:09] tests/test_core_145.py::test_pass PASSED
+[00:00:09] tests/test_core_146.py::test_pass PASSED
+[00:00:09] tests/test_core_147.py::test_pass PASSED
+[00:00:09] tests/test_core_148.py::test_pass PASSED
+[00:00:09] tests/test_core_149.py::test_pass PASSED
+[00:00:09] tests/test_core_150.py::test_pass PASSED
+[00:00:09] tests/test_core_151.py::test_pass PASSED
+[00:00:09] tests/test_core_152.py::test_pass PASSED
+[00:00:09] tests/test_core_153.py::test_pass PASSED
+[00:00:09] tests/test_core_154.py::test_pass PASSED
+[00:00:09] tests/test_core_155.py::test_pass PASSED
+[00:00:09] tests/test_core_156.py::test_pass PASSED
+[00:00:09] tests/test_core_157.py::test_pass PASSED
+[00:00:09] tests/test_core_158.py::test_pass PASSED
+[00:00:09] tests/test_core_159.py::test_pass PASSED
+[00:00:10] tests/test_core_160.py::test_pass PASSED
+[00:00:11] tests/test_payment_webhook.py::test_verify_hmac_signature FAILED
+[00:00:11] --- Captured failure traceback (inline) ---
+[00:00:11] WARNING webhook.auth:auth.py:41 Verifying HMAC against re-serialized JSON instead of raw request bytes
+[00:00:11] E   SignatureMismatchError: Webhook HMAC-SHA256 verification failed (expected raw_body digest, got re-serialized json.dumps spacing)
+[00:00:11] E   raw_body=b'{"amount":100,"currency":"USD"}' vs serialized=b'{"amount": 100, "currency": "USD"}'
+[00:00:11] tests/test_payment_webhook.py:58: SignatureMismatchError
+[00:00:12] tests/test_integration_161.py::test_ok PASSED
+[00:00:12] tests/test_integration_162.py::test_ok PASSED
+[00:00:12] tests/test_integration_163.py::test_ok PASSED
+[00:00:12] tests/test_integration_164.py::test_ok PASSED
+[00:00:12] tests/test_integration_165.py::test_ok PASSED
+[00:00:12] tests/test_integration_166.py::test_ok PASSED
+[00:00:12] tests/test_integration_167.py::test_ok PASSED
+[00:00:12] tests/test_integration_168.py::test_ok PASSED
+[00:00:12] tests/test_integration_169.py::test_ok PASSED
+[00:00:13] tests/test_integration_170.py::test_ok PASSED
+[00:00:13] tests/test_integration_171.py::test_ok PASSED
+[00:00:13] tests/test_integration_172.py::test_ok PASSED
+[00:00:13] tests/test_integration_173.py::test_ok PASSED
+[00:00:13] tests/test_integration_174.py::test_ok PASSED
+[00:00:13] tests/test_integration_175.py::test_ok PASSED
+[00:00:13] tests/test_integration_176.py::test_ok PASSED
+[00:00:13] tests/test_integration_177.py::test_ok PASSED
+[00:00:13] tests/test_integration_178.py::test_ok PASSED
+[00:00:13] tests/test_integration_179.py::test_ok PASSED
+[00:00:14] tests/test_integration_180.py::test_ok PASSED
+[00:00:14] tests/test_integration_181.py::test_ok PASSED
+[00:00:14] tests/test_integration_182.py::test_ok PASSED
+[00:00:14] tests/test_integration_183.py::test_ok PASSED
+[00:00:14] tests/test_integration_184.py::test_ok PASSED
+[00:00:14] tests/test_integration_185.py::test_ok PASSED
+[00:00:14] tests/test_integration_186.py::test_ok PASSED
+[00:00:14] tests/test_integration_187.py::test_ok PASSED
+[00:00:14] tests/test_integration_188.py::test_ok PASSED
+[00:00:14] tests/test_integration_189.py::test_ok PASSED
+[00:00:15] tests/test_integration_190.py::test_ok PASSED
+[00:00:15] tests/test_integration_191.py::test_ok PASSED
+[00:00:15] tests/test_integration_192.py::test_ok PASSED
+[00:00:15] tests/test_integration_193.py::test_ok PASSED
+[00:00:15] tests/test_integration_194.py::test_ok PASSED
+[00:00:15] tests/test_integration_195.py::test_ok PASSED
+[00:00:15] tests/test_integration_196.py::test_ok PASSED
+[00:00:15] tests/test_integration_197.py::test_ok PASSED
+[00:00:15] tests/test_integration_198.py::test_ok PASSED
+[00:00:15] tests/test_integration_199.py::test_ok PASSED
+[00:00:16] tests/test_integration_200.py::test_ok PASSED
+[00:00:16] tests/test_integration_201.py::test_ok PASSED
+[00:00:16] tests/test_integration_202.py::test_ok PASSED
+[00:00:16] tests/test_integration_203.py::test_ok PASSED
+[00:00:16] tests/test_integration_204.py::test_ok PASSED
+[00:00:16] tests/test_integration_205.py::test_ok PASSED
+[00:00:16] tests/test_integration_206.py::test_ok PASSED
+[00:00:16] tests/test_integration_207.py::test_ok PASSED
+[00:00:16] tests/test_integration_208.py::test_ok PASSED
+[00:00:16] tests/test_integration_209.py::test_ok PASSED
+[00:00:17] tests/test_integration_210.py::test_ok PASSED
+[00:00:17] tests/test_integration_211.py::test_ok PASSED
+[00:00:17] tests/test_integration_212.py::test_ok PASSED
+[00:00:17] tests/test_integration_213.py::test_ok PASSED
+[00:00:17] tests/test_integration_214.py::test_ok PASSED
+[00:00:17] tests/test_integration_215.py::test_ok PASSED
+[00:00:17] tests/test_integration_216.py::test_ok PASSED
+[00:00:17] tests/test_integration_217.py::test_ok PASSED
+[00:00:17] tests/test_integration_218.py::test_ok PASSED
+[00:00:17] tests/test_integration_219.py::test_ok PASSED
+[00:00:18] tests/test_integration_220.py::test_ok PASSED
+[00:00:18] tests/test_integration_221.py::test_ok PASSED
+[00:00:18] tests/test_integration_222.py::test_ok PASSED
+[00:00:18] tests/test_integration_223.py::test_ok PASSED
+[00:00:18] tests/test_integration_224.py::test_ok PASSED
+[00:00:18] tests/test_integration_225.py::test_ok PASSED
+[00:00:18] tests/test_integration_226.py::test_ok PASSED
+[00:00:18] tests/test_integration_227.py::test_ok PASSED
+[00:00:18] tests/test_integration_228.py::test_ok PASSED
+[00:00:18] tests/test_integration_229.py::test_ok PASSED
+[00:00:19] tests/test_integration_230.py::test_ok PASSED
+[00:00:19] tests/test_integration_231.py::test_ok PASSED
+[00:00:19] tests/test_integration_232.py::test_ok PASSED
+[00:00:19] tests/test_integration_233.py::test_ok PASSED
+[00:00:19] tests/test_integration_234.py::test_ok PASSED
+[00:00:19] tests/test_integration_235.py::test_ok PASSED
+[00:00:19] tests/test_integration_236.py::test_ok PASSED
+[00:00:19] tests/test_integration_237.py::test_ok PASSED
+[00:00:19] tests/test_integration_238.py::test_ok PASSED
+[00:00:19] tests/test_integration_239.py::test_ok PASSED
+[00:00:20] tests/test_integration_240.py::test_ok PASSED
+[00:00:20] tests/test_integration_241.py::test_ok PASSED
+[00:00:20] tests/test_integration_242.py::test_ok PASSED
+[00:00:20] tests/test_integration_243.py::test_ok PASSED
+[00:00:20] tests/test_integration_244.py::test_ok PASSED
+[00:00:20] tests/test_integration_245.py::test_ok PASSED
+[00:00:20] tests/test_integration_246.py::test_ok PASSED
+[00:00:20] tests/test_integration_247.py::test_ok PASSED
+[00:00:20] tests/test_integration_248.py::test_ok PASSED
+[00:00:20] tests/test_integration_249.py::test_ok PASSED
+[00:00:21] tests/test_integration_250.py::test_ok PASSED
+[00:00:21] tests/test_integration_251.py::test_ok PASSED
+[00:00:21] tests/test_integration_252.py::test_ok PASSED
+[00:00:21] tests/test_integration_253.py::test_ok PASSED
+[00:00:21] tests/test_integration_254.py::test_ok PASSED
+[00:00:21] tests/test_integration_255.py::test_ok PASSED
+[00:00:21] tests/test_integration_256.py::test_ok PASSED
+[00:00:21] tests/test_integration_257.py::test_ok PASSED
+[00:00:21] tests/test_integration_258.py::test_ok PASSED
+[00:00:21] tests/test_integration_259.py::test_ok PASSED
+[00:00:22] tests/test_integration_260.py::test_ok PASSED
+[00:00:22] tests/test_integration_261.py::test_ok PASSED
+[00:00:22] tests/test_integration_262.py::test_ok PASSED
+[00:00:22] tests/test_integration_263.py::test_ok PASSED
+[00:00:22] tests/test_integration_264.py::test_ok PASSED
+[00:00:25] ---------- coverage: platform linux, python 3.12 ----------
+[00:00:26] src/module_001/handler.py                     120      4    97%
+[00:00:26] src/module_002/handler.py                     120      4    97%
+[00:00:26] src/module_003/handler.py                     120      4    97%
+[00:00:26] src/module_004/handler.py                     120      4    97%
+[00:00:26] src/module_005/handler.py                     120      4    97%
+[00:00:26] src/module_006/handler.py                     120      4    97%
+[00:00:26] src/module_007/handler.py                     120      4    97%
+[00:00:26] src/module_008/handler.py                     120      4    97%
+[00:00:26] src/module_009/handler.py                     120      4    97%
+[00:00:26] src/module_010/handler.py                     120      4    97%
+[00:00:26] src/module_011/handler.py                     120      4    97%
+[00:00:26] src/module_012/handler.py                     120      4    97%
+[00:00:26] src/module_013/handler.py                     120      4    97%
+[00:00:26] src/module_014/handler.py                     120      4    97%
+[00:00:26] src/module_015/handler.py                     120      4    97%
+[00:00:26] src/module_016/handler.py                     120      4    97%
+[00:00:26] src/module_017/handler.py                     120      4    97%
+[00:00:26] src/module_018/handler.py                     120      4    97%
+[00:00:26] src/module_019/handler.py                     120      4    97%
+[00:00:26] src/module_020/handler.py                     120      4    97%
+[00:00:26] src/module_021/handler.py                     120      4    97%
+[00:00:26] src/module_022/handler.py                     120      4    97%
+[00:00:26] src/module_023/handler.py                     120      4    97%
+[00:00:26] src/module_024/handler.py                     120      4    97%
+[00:00:26] src/module_025/handler.py                     120      4    97%
+[00:00:26] src/module_026/handler.py                     120      4    97%
+[00:00:26] src/module_027/handler.py                     120      4    97%
+[00:00:26] src/module_028/handler.py                     120      4    97%
+[00:00:26] src/module_029/handler.py                     120      4    97%
+[00:00:26] src/module_030/handler.py                     120      4    97%
+[00:00:26] src/module_031/handler.py                     120      4    97%
+[00:00:26] src/module_032/handler.py                     120      4    97%
+[00:00:26] src/module_033/handler.py                     120      4    97%
+[00:00:26] src/module_034/handler.py                     120      4    97%
+[00:00:26] src/module_035/handler.py                     120      4    97%
+[00:00:26] src/module_036/handler.py                     120      4    97%
+[00:00:26] src/module_037/handler.py                     120      4    97%
+[00:00:26] src/module_038/handler.py                     120      4    97%
+[00:00:26] src/module_039/handler.py                     120      4    97%
+[00:00:26] src/module_040/handler.py                     120      4    97%
+[00:00:26] src/module_041/handler.py                     120      4    97%
+[00:00:26] src/module_042/handler.py                     120      4    97%
+[00:00:26] src/module_043/handler.py                     120      4    97%
+[00:00:26] src/module_044/handler.py                     120      4    97%
+[00:00:26] src/module_045/handler.py                     120      4    97%
+[00:00:26] src/module_046/handler.py                     120      4    97%
+[00:00:26] src/module_047/handler.py                     120      4    97%
+[00:00:26] src/module_048/handler.py                     120      4    97%
+[00:00:26] src/module_049/handler.py                     120      4    97%
+[00:00:26] src/module_050/handler.py                     120      4    97%
+[00:00:26] src/module_051/handler.py                     120      4    97%
+[00:00:26] src/module_052/handler.py                     120      4    97%
+[00:00:26] src/module_053/handler.py                     120      4    97%
+[00:00:26] src/module_054/handler.py                     120      4    97%
+[00:00:26] src/module_055/handler.py                     120      4    97%
+[00:00:26] src/module_056/handler.py                     120      4    97%
+[00:00:26] src/module_057/handler.py                     120      4    97%
+[00:00:26] src/module_058/handler.py                     120      4    97%
+[00:00:26] src/module_059/handler.py                     120      4    97%
+[00:00:26] src/module_060/handler.py                     120      4    97%
+[00:00:26] src/module_061/handler.py                     120      4    97%
+[00:00:26] src/module_062/handler.py                     120      4    97%
+[00:00:26] src/module_063/handler.py                     120      4    97%
+[00:00:26] src/module_064/handler.py                     120      4    97%
+[00:00:26] src/module_065/handler.py                     120      4    97%
+[00:00:26] src/module_066/handler.py                     120      4    97%
+[00:00:26] src/module_067/handler.py                     120      4    97%
+[00:00:26] src/module_068/handler.py                     120      4    97%
+[00:00:26] src/module_069/handler.py                     120      4    97%
+[00:00:26] src/module_070/handler.py                     120      4    97%
+[00:00:26] src/module_071/handler.py                     120      4    97%
+[00:00:26] src/module_072/handler.py                     120      4    97%
+[00:00:26] src/module_073/handler.py                     120      4    97%
+[00:00:26] src/module_074/handler.py                     120      4    97%
+[00:00:26] src/module_075/handler.py                     120      4    97%
+[00:00:26] src/module_076/handler.py                     120      4    97%
+[00:00:26] src/module_077/handler.py                     120      4    97%
+[00:00:26] src/module_078/handler.py                     120      4    97%
+[00:00:26] src/module_079/handler.py                     120      4    97%
+[00:00:26] src/module_080/handler.py                     120      4    97%
+[00:00:26] src/module_081/handler.py                     120      4    97%
+[00:00:26] src/module_082/handler.py                     120      4    97%
+[00:00:26] src/module_083/handler.py                     120      4    97%
+[00:00:26] src/module_084/handler.py                     120      4    97%
+[00:00:26] src/module_085/handler.py                     120      4    97%
+[00:00:26] src/module_086/handler.py                     120      4    97%
+[00:00:26] src/module_087/handler.py                     120      4    97%
+[00:00:26] src/module_088/handler.py                     120      4    97%
+[00:00:26] src/module_089/handler.py                     120      4    97%
+[00:00:26] src/module_090/handler.py                     120      4    97%
+[00:00:26] src/module_091/handler.py                     120      4    97%
+[00:00:26] src/module_092/handler.py                     120      4    97%
+[00:00:26] src/module_093/handler.py                     120      4    97%
+[00:00:26] src/module_094/handler.py                     120      4    97%
+[00:00:26] src/module_095/handler.py                     120      4    97%
+[00:00:26] src/module_096/handler.py                     120      4    97%
+[00:00:26] src/module_097/handler.py                     120      4    97%
+[00:00:26] src/module_098/handler.py                     120      4    97%
+[00:00:26] src/module_099/handler.py                     120      4    97%
+[00:00:26] src/module_100/handler.py                     120      4    97%
+[00:00:26] src/module_101/handler.py                     120      4    97%
+[00:00:26] src/module_102/handler.py                     120      4    97%
+[00:00:26] src/module_103/handler.py                     120      4    97%
+[00:00:26] src/module_104/handler.py                     120      4    97%
+[00:00:26] src/module_105/handler.py                     120      4    97%
+[00:00:26] src/module_106/handler.py                     120      4    97%
+[00:00:26] src/module_107/handler.py                     120      4    97%
+[00:00:26] src/module_108/handler.py                     120      4    97%
+[00:00:26] src/module_109/handler.py                     120      4    97%
+[00:00:26] src/module_110/handler.py                     120      4    97%
+[00:00:26] src/module_111/handler.py                     120      4    97%
+[00:00:26] src/module_112/handler.py                     120      4    97%
+[00:00:26] src/module_113/handler.py                     120      4    97%
+[00:00:26] src/module_114/handler.py                     120      4    97%
+[00:00:26] src/module_115/handler.py                     120      4    97%
+[00:00:26] src/module_116/handler.py                     120      4    97%
+[00:00:26] src/module_117/handler.py                     120      4    97%
+[00:00:26] src/module_118/handler.py                     120      4    97%
+[00:00:26] src/module_119/handler.py                     120      4    97%
+[00:00:26] src/module_120/handler.py                     120      4    97%
+[00:00:26] src/module_121/handler.py                     120      4    97%
+[00:00:26] src/module_122/handler.py                     120      4    97%
+[00:00:26] src/module_123/handler.py                     120      4    97%
+[00:00:26] src/module_124/handler.py                     120      4    97%
+[00:00:26] src/module_125/handler.py                     120      4    97%
+[00:00:26] src/module_126/handler.py                     120      4    97%
+[00:00:26] src/module_127/handler.py                     120      4    97%
+[00:00:26] src/module_128/handler.py                     120      4    97%
+[00:00:26] src/module_129/handler.py                     120      4    97%
+[00:00:26] src/module_130/handler.py                     120      4    97%
+[00:00:26] src/module_131/handler.py                     120      4    97%
+[00:00:26] src/module_132/handler.py                     120      4    97%
+[00:00:26] src/module_133/handler.py                     120      4    97%
+[00:00:26] src/module_134/handler.py                     120      4    97%
+[00:00:26] src/module_135/handler.py                     120      4    97%
+[00:00:26] src/module_136/handler.py                     120      4    97%
+[00:00:26] src/module_137/handler.py                     120      4    97%
+[00:00:26] src/module_138/handler.py                     120      4    97%
+[00:00:26] src/module_139/handler.py                     120      4    97%
+[00:00:26] src/module_140/handler.py                     120      4    97%
+[00:00:26] src/module_141/handler.py                     120      4    97%
+[00:00:26] src/module_142/handler.py                     120      4    97%
+[00:00:26] src/module_143/handler.py                     120      4    97%
+[00:00:26] src/module_144/handler.py                     120      4    97%
+[00:00:26] src/module_145/handler.py                     120      4    97%
+[00:00:26] src/module_146/handler.py                     120      4    97%
+[00:00:26] src/module_147/handler.py                     120      4    97%
+[00:00:26] src/module_148/handler.py                     120      4    97%
+[00:00:26] src/module_149/handler.py                     120      4    97%
+[00:00:26] src/module_150/handler.py                     120      4    97%
+[00:00:26] src/module_151/handler.py                     120      4    97%
+[00:00:26] src/module_152/handler.py                     120      4    97%
+[00:00:26] src/module_153/handler.py                     120      4    97%
+[00:00:26] src/module_154/handler.py                     120      4    97%
+[00:00:26] src/module_155/handler.py                     120      4    97%
+[00:00:26] src/module_156/handler.py                     120      4    97%
+[00:00:26] src/module_157/handler.py                     120      4    97%
+[00:00:26] src/module_158/handler.py                     120      4    97%
+[00:00:26] src/module_159/handler.py                     120      4    97%
+[00:00:26] src/module_160/handler.py                     120      4    97%
+[00:00:26] src/module_161/handler.py                     120      4    97%
+[00:00:26] src/module_162/handler.py                     120      4    97%
+[00:00:26] src/module_163/handler.py                     120      4    97%
+[00:00:26] src/module_164/handler.py                     120      4    97%
+[00:00:26] src/module_165/handler.py                     120      4    97%
+[00:00:26] src/module_166/handler.py                     120      4    97%
+[00:00:26] src/module_167/handler.py                     120      4    97%
+[00:00:26] src/module_168/handler.py                     120      4    97%
+[00:00:26] src/module_169/handler.py                     120      4    97%
+[00:00:26] src/module_170/handler.py                     120      4    97%
+[00:00:26] src/module_171/handler.py                     120      4    97%
+[00:00:26] src/module_172/handler.py                     120      4    97%
+[00:00:26] src/module_173/handler.py                     120      4    97%
+[00:00:26] src/module_174/handler.py                     120      4    97%
+[00:00:26] src/module_175/handler.py                     120      4    97%
+[00:00:26] src/module_176/handler.py                     120      4    97%
+[00:00:26] src/module_177/handler.py                     120      4    97%
+[00:00:26] src/module_178/handler.py                     120      4    97%
+[00:00:26] src/module_179/handler.py                     120      4    97%
+[00:00:26] src/module_180/handler.py                     120      4    97%
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_01
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_02
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_03
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_04
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_05
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_06
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_07
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_08
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_09
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_10
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_11
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_12
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_13
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_14
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_15
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_16
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_17
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_18
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_19
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_20
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_21
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_22
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_23
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_24
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_25
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_26
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_27
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_28
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_29
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_30
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_31
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_32
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_33
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_34
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_35
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_36
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_37
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_38
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_39
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_40
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_41
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_42
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_43
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_44
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_45
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_46
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_47
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_48
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_49
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_50
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_51
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_52
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_53
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_54
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_55
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_56
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_57
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_58
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_59
+[00:00:28] DEBUG cleanup: removing docker network / volume artifact_60
+[00:00:29] FAILED tests/test_payment_webhook.py::test_verify_hmac_signature - SignatureMismatchError
+[00:00:29] Process exited with code 1

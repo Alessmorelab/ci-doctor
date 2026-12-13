@@ -1,0 +1,13 @@
+{
+  "run_id": "ci-20261213-003",
+  "commit": "77c0ffee",
+  "status": "failed",
+  "summary": { "passed": 264, "failed": 1, "skipped": 0 },
+  "failures": [
+    {
+      "test": "tests/test_payment_webhook.py::test_verify_hmac_signature",
+      "error_type": "SignatureMismatchError",
+      "message": "Webhook HMAC-SHA256 verification failed for valid Stripe-like payload"
+    }
+  ]
+}
