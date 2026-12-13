@@ -1,5 +1,6 @@
 import asyncio
 from collections.abc import AsyncIterator
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -24,6 +25,8 @@ class ScriptedTurn(BaseModel):
     usage: TokenUsage = Field(
         default_factory=lambda: TokenUsage(input_tokens=100, output_tokens=40)
     )
+    finish_reason: Literal["stop", "tool_calls", "length", "cancelled"] | None = None
+    delay_sec: float = 0.0
 
 
 class MockLLMProvider:
@@ -51,11 +54,23 @@ class MockLLMProvider:
         turn = self._turns[self._call_index]
         self._call_index += 1
 
+        if turn.delay_sec > 0:
+            await asyncio.sleep(turn.delay_sec)
+
         for chunk in turn.text_chunks:
             if cancel_event and cancel_event.is_set():
                 yield StreamDone(finish_reason="cancelled")
                 return
             yield TextDelta(delta=chunk)
+
+        if turn.finish_reason == "length":
+            yield UsageUpdate(usage=turn.usage)
+            yield StreamDone(finish_reason="length")
+            return
+
+        if turn.finish_reason == "cancelled":
+            yield StreamDone(finish_reason="cancelled")
+            return
 
         for tc in turn.tool_calls:
             if cancel_event and cancel_event.is_set():
@@ -64,5 +79,5 @@ class MockLLMProvider:
             yield ToolCallEnd(tool_call=tc)
 
         yield UsageUpdate(usage=turn.usage)
-        finish_reason = "tool_calls" if turn.tool_calls else "stop"
+        finish_reason = turn.finish_reason or ("tool_calls" if turn.tool_calls else "stop")
         yield StreamDone(finish_reason=finish_reason)

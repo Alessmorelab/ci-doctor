@@ -64,7 +64,7 @@ class TurnEndEvent(BaseAgentEvent):
 
 class AgentEndEvent(BaseAgentEvent):
     type: Literal["agent_end"] = "agent_end"
-    stop_reason: Literal["completed","max_turns","aborted"]
+    stop_reason: Literal["completed", "max_turns", "aborted", "max_output_tokens"]
     total_turns: int
     total_usage: TokenUsage
 

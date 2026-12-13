@@ -16,6 +16,15 @@ def _new_entry_id() -> str:
     return f"e_{uuid4().hex[:8]}"
 
 
+class SessionHeaderEntry(BaseModel):
+    """会话头元信息节点（对标 Pi session header）：记录绑定的样本目录，防止 --resume 时串样本。"""
+
+    id: str = Field(default_factory=_new_entry_id)
+    timestamp: datetime = Field(default_factory=_utc_now)
+    type: Literal["session_header"] = "session_header"
+    fixture: str | None = None
+
+
 class MessageEntry(BaseModel):
     """会话树里的普通消息节点（user / assistant / tool）。"""
 
@@ -45,7 +54,7 @@ class CompactionEntry(BaseModel):
 
 
 SessionEntry = Annotated[
-    MessageEntry | CompactionEntry,
+    SessionHeaderEntry | MessageEntry | CompactionEntry,
     Field(discriminator="type"),
 ]
 SESSION_ENTRY_ADAPTER = TypeAdapter(SessionEntry)
@@ -62,18 +71,34 @@ class SessionManager:
        向根回溯并自动应用最新 CompactionEntry，拼装出实际发送给模型的消息视图。
     """
 
-    def __init__(self, path: Path | None = None) -> None:
+    def __init__(self, path: Path | None = None, *, fixture: str | None = None) -> None:
         self._path = path
-        self._entries: dict[str, SessionEntry] = {}
+        self._entries: dict[str, MessageEntry | CompactionEntry] = {}
         self._order: list[str] = []
         self._leaf_id: str | None = None
+        self._fixture: str | None = None
 
         if self._path is not None:
             self._path.parent.mkdir(parents=True, exist_ok=True)
+        if fixture is not None:
+            self.set_fixture(fixture)
 
     @property
     def path(self) -> Path | None:
         return self._path
+
+    @property
+    def fixture(self) -> str | None:
+        return self._fixture
+
+    def set_fixture(self, fixture: str) -> SessionHeaderEntry:
+        """记录该会话绑定的样本路径到 session.jsonl 头部，不改变消息树 leaf_id。"""
+        self._fixture = fixture
+        header = SessionHeaderEntry(fixture=fixture)
+        if self._path is not None:
+            with self._path.open("a", encoding="utf-8") as f:
+                f.write(header.model_dump_json() + "\n")
+        return header
 
     @property
     def leaf_id(self) -> str | None:
@@ -200,6 +225,9 @@ class SessionManager:
             if not line:
                 continue
             entry = SESSION_ENTRY_ADAPTER.validate_json(line)
+            if isinstance(entry, SessionHeaderEntry):
+                mgr._fixture = entry.fixture
+                continue
             mgr._entries[entry.id] = entry
             mgr._order.append(entry.id)
             mgr._leaf_id = entry.id

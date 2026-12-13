@@ -57,8 +57,29 @@ def _load_dotenv(env_path: Path) -> None:
             os.environ.setdefault(key, value)
 
 
+DEFAULT_FIXTURE = Path("fixtures/case_01_timezone_bug")
+
+
+def resolve_resume_fixture(
+    session: SessionManager, requested_fixture: Path | None
+) -> Path:
+    """校验并解析 --resume 时的样本目录，防止无意间把 case_02 的会话恢复到默认 case_01 上导致串样本。"""
+    recorded = Path(session.fixture) if session.fixture else None
+    if requested_fixture is None:
+        if recorded is not None:
+            return recorded
+        raise ValueError(
+            "该旧版 session.jsonl 未记录绑定样本，恢复时请显式传入 --fixture <path>。"
+        )
+    if recorded is not None and requested_fixture.resolve() != recorded.resolve():
+        raise ValueError(
+            f"样本冲突：会话原绑定 {recorded}，但命令行传入了 {requested_fixture}，已阻止串样本恢复。"
+        )
+    return requested_fixture
+
+
 async def run_cli(
-    fixture_dir: Path,
+    fixture_dir: Path | None,
     task: str,
     max_turns: int,
     model: str | None,
@@ -79,10 +100,6 @@ async def run_cli(
     base_url = os.getenv("LLM_BASE_URL", DASHSCOPE_BASE_URL)
     chosen_model = model or os.getenv("LLM_MODEL", "qwen-plus")
 
-    if not fixture_dir.exists():
-        console.print(f"[bold red]样本目录不存在：[/bold red]{fixture_dir}")
-        raise SystemExit(1)
-
     run_id = f"run-{uuid4().hex[:8]}"
     run_dir = Path.cwd() / "runs" / run_id
     event_log_path = run_dir / "events.jsonl"
@@ -92,17 +109,27 @@ async def run_cli(
             console.print(f"[bold red]会话文件不存在：[/bold red]{resume_session}")
             raise SystemExit(1)
         session = SessionManager.load(resume_session)
+        try:
+            resolved_fixture = resolve_resume_fixture(session, fixture_dir)
+        except ValueError as exc:
+            console.print(f"[bold red]{exc}[/bold red]")
+            raise SystemExit(1)
         session_path = resume_session
     else:
+        resolved_fixture = fixture_dir or DEFAULT_FIXTURE
         session_path = run_dir / "session.jsonl"
-        session = SessionManager(path=session_path)
+        session = SessionManager(path=session_path, fixture=str(resolved_fixture))
+
+    if not resolved_fixture.exists():
+        console.print(f"[bold red]样本目录不存在：[/bold red]{resolved_fixture}")
+        raise SystemExit(1)
 
     provider = OpenAICompatibleProvider(
         api_key=api_key,
         model=chosen_model,
         base_url=base_url,
     )
-    executor = ToolExecutor(build_diagnosis_tools(fixture_dir))
+    executor = ToolExecutor(build_diagnosis_tools(resolved_fixture))
     loop = AgentLoop(
         provider=provider,
         executor=executor,
@@ -128,7 +155,7 @@ async def run_cli(
                 Panel.fit(
                     f"[bold]Run ID:[/bold] {event.run_id}\n"
                     f"[bold]Model:[/bold] {chosen_model}\n"
-                    f"[bold]Fixture:[/bold] {fixture_dir}\n"
+                    f"[bold]Fixture:[/bold] {resolved_fixture}\n"
                     f"[bold]Task:[/bold] {event.task}{resume_line}",
                     title="ci-doctor",
                     border_style="cyan",
@@ -186,8 +213,8 @@ def main() -> None:
     parser.add_argument(
         "--fixture",
         type=Path,
-        default=Path("fixtures/case_01_timezone_bug"),
-        help="CI 失败样本目录路径（默认 fixtures/case_01_timezone_bug）",
+        default=None,
+        help="CI 失败样本目录路径（新建会话默认 fixtures/case_01_timezone_bug；--resume 时自动沿用原样本）",
     )
     parser.add_argument(
         "--task",

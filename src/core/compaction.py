@@ -3,7 +3,7 @@ import json
 
 from core.session import CompactionEntry, MessageEntry, SessionManager
 from llm.provider import LLMProvider
-from llm.types import Message, TextDelta
+from llm.types import Message, StreamDone, TextDelta
 
 COMPACTION_SYSTEM_PROMPT = """你负责为 CI 故障诊断 Agent 压缩早期对话历史，节省上下文窗口。
 请输出一份精炼、结构化的摘要，必须保留：
@@ -118,6 +118,7 @@ async def maybe_compact(
     ]
 
     summary_parts: list[str] = []
+    stream_finish_reason: str | None = None
     async for chunk in provider.stream(
         messages=summary_messages,
         tools=[],
@@ -125,6 +126,16 @@ async def maybe_compact(
     ):
         if isinstance(chunk, TextDelta):
             summary_parts.append(chunk.delta)
+        elif isinstance(chunk, StreamDone):
+            stream_finish_reason = chunk.finish_reason
+
+    # 原子性提交红线：只有摘要流完整正常结束（finish_reason == "stop"）且未被取消时才落盘，
+    # 严禁把半截/截断摘要写成 CompactionEntry 覆盖早期关键证据
+    if (
+        stream_finish_reason != "stop"
+        or (cancel_event and cancel_event.is_set())
+    ):
+        return None
 
     summary = "".join(summary_parts).strip()
     if not summary:

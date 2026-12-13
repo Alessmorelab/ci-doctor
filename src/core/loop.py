@@ -124,6 +124,7 @@ class AgentLoop:
                 tool_calls: list[ToolCall] = []
                 turn_usage = TokenUsage()
                 cancelled = False
+                truncated_by_length = False
 
                 async for chunk in self._provider.stream(
                     messages=messages,
@@ -152,8 +153,11 @@ class AgentLoop:
                         )
                     elif isinstance(chunk, UsageUpdate):
                         turn_usage = chunk.usage
-                    elif isinstance(chunk, StreamDone) and chunk.finish_reason == "cancelled":
-                        cancelled = True
+                    elif isinstance(chunk, StreamDone):
+                        if chunk.finish_reason == "cancelled":
+                            cancelled = True
+                        elif chunk.finish_reason == "length":
+                            truncated_by_length = True
 
                 total_usage = TokenUsage(
                     input_tokens=total_usage.input_tokens + turn_usage.input_tokens,
@@ -167,6 +171,23 @@ class AgentLoop:
                         AgentEndEvent(
                             run_id=rid,
                             stop_reason="aborted",
+                            total_turns=completed_turns,
+                            total_usage=total_usage,
+                        )
+                    )
+                    return
+
+                # 输出因 max_tokens 被截断：不误当作 completed，也不执行半截 tool_calls
+                if truncated_by_length:
+                    if text_parts:
+                        active_session.append_message(
+                            Message(role="assistant", content="".join(text_parts))
+                        )
+                    yield _record(TurnEndEvent(run_id=rid, turn_index=turn_index, usage=turn_usage))
+                    yield _record(
+                        AgentEndEvent(
+                            run_id=rid,
+                            stop_reason="max_output_tokens",
                             total_turns=completed_turns,
                             total_usage=total_usage,
                         )
@@ -235,6 +256,18 @@ class AgentLoop:
 
                     result: ToolResult = await self._executor.execute(call)
 
+                    # WAL 预写原则：先把 tool 结果落盘到 session.jsonl，再向外 yield 结束事件；
+                    # 防止调用方收到 ToolExecutionEndEvent 后立刻关闭迭代器导致 session 缺失该 tool_result
+                    active_session.append_message(
+                        Message(
+                            role="tool",
+                            content=result.content,
+                            tool_call_id=result.tool_call_id,
+                            name=result.name,
+                            is_error=result.is_error,
+                        )
+                    )
+
                     yield _record(
                         ToolExecutionEndEvent(
                             run_id=rid,
@@ -247,24 +280,15 @@ class AgentLoop:
                         )
                     )
 
-                    active_session.append_message(
-                        Message(
-                            role="tool",
-                            content=result.content,
-                            tool_call_id=result.tool_call_id,
-                            name=result.name,
-                            is_error=result.is_error,
-                        )
-                    )
-
                     # 对标 Pi 的 Steering 机制：每执行完一个工具检查用户是否中途插话改向
                     steered_messages = _drain_steering(steering_queue)
                     if steered_messages:
-                        # 跳过本轮剩余未执行工具，但必须补齐 skipped tool_result 维持 API 配对合法
+                        # 跳过本轮剩余未执行工具，同样先落盘 skipped tool_result 再 yield 事件
                         for remaining in tool_calls[idx + 1 :]:
                             skipped = _skipped_tool_message(
                                 remaining, "Skipped due to queued user steering message."
                             )
+                            active_session.append_message(skipped)
                             yield _record(
                                 ToolExecutionEndEvent(
                                     run_id=rid,
@@ -276,7 +300,6 @@ class AgentLoop:
                                     duration_ms=0,
                                 )
                             )
-                            active_session.append_message(skipped)
                         break
 
                 for text in steered_messages:

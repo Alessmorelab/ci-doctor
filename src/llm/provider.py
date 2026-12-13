@@ -201,6 +201,12 @@ class OpenAICompatibleProvider:
             if close_fn is not None:
                 await close_fn()
 
+        # 若模型因达到输出上限（finish_reason == "length"）被截断：
+        # 绝不发射残缺的 ToolCallEnd，直接向上报告 length，由 Loop 安全收敛而非误执行半截工具调用
+        if finish_reason == "length":
+            yield StreamDone(finish_reason="length")
+            return
+
         # 流结束：按 index 顺序发射完整的 ToolCallEnd
         for idx in sorted(tool_buffers.keys()):
             buf = tool_buffers[idx]
@@ -214,6 +220,6 @@ class OpenAICompatibleProvider:
         normalized_reason = (
             "tool_calls"
             if tool_buffers or finish_reason == "tool_calls"
-            else ("length" if finish_reason == "length" else "stop")
+            else "stop"
         )
         yield StreamDone(finish_reason=normalized_reason)
