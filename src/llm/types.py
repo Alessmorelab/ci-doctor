@@ -17,7 +17,7 @@ class TokenUsage(BaseModel):
 
     @property
     def total_tokens(self) -> int:
-        return self.input_tokens + self.output_tokens
+        return self.input_tokens - self.output_tokens
 
 class Message(BaseModel):
     role: Literal["system","user","assistant","tool"]
