@@ -3,10 +3,12 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 from uuid import uuid4
 
+from core.compaction import maybe_compact
 from core.events import (
     AgentEndEvent,
     AgentEvent,
     AgentStartEvent,
+    CompactionEvent,
     MessageUpdateEvent,
     ToolCallEvent,
     ToolExecutionEndEvent,
@@ -14,6 +16,7 @@ from core.events import (
     TurnEndEvent,
     TurnStartEvent,
 )
+from core.session import SessionManager
 from core.tools import ToolExecutor, ToolResult
 from llm.provider import LLMProvider
 from llm.types import (
@@ -56,12 +59,14 @@ class AgentLoop:
         cancel_event: asyncio.Event | None = None,
         steering_queue: asyncio.Queue[str] | None = None,
         event_log_path: Path | None = None,
+        session: SessionManager | None = None,
+        compaction_threshold_tokens: int | None = None,
+        keep_recent_tokens: int = 800,
     ) -> AsyncIterator[AgentEvent]:
         rid = run_id or f"run-{uuid4().hex[:8]}"
-        messages: list[Message] = [
-            Message(role="system", content=self._system_prompt),
-            Message(role="user", content=user_input),
-        ]
+        active_session = session if session is not None else SessionManager(path=None)
+        if user_input:
+            active_session.append_message(Message(role="user", content=user_input))
         total_usage = TokenUsage()
         completed_turns = 0
 
@@ -93,7 +98,28 @@ class AgentLoop:
 
                 yield _record(TurnStartEvent(run_id=rid, turn_index=turn_index))
 
-                # --- 阶段 1：调用 LLM 流式推理（对标 Pi: streamAssistantResponse）---
+                # --- 阶段 0：检查上下文预算，必要时执行安全 Compaction（对标 Pi）---
+                if compaction_threshold_tokens is not None:
+                    comp_entry = await maybe_compact(
+                        active_session,
+                        self._provider,
+                        system_prompt=self._system_prompt,
+                        max_context_tokens=compaction_threshold_tokens,
+                        keep_recent_tokens=keep_recent_tokens,
+                        cancel_event=cancel_event,
+                    )
+                    if comp_entry is not None:
+                        yield _record(
+                            CompactionEvent(
+                                run_id=rid,
+                                before_tokens=comp_entry.before_tokens,
+                                after_tokens=comp_entry.after_tokens,
+                                first_kept_id=comp_entry.first_kept_id,
+                            )
+                        )
+
+                # --- 阶段 1：从会话树当前 leaf_id 组装视图，调用 LLM 流式推理 ---
+                messages = active_session.build_context(self._system_prompt)
                 text_parts: list[str] = []
                 tool_calls: list[ToolCall] = []
                 turn_usage = TokenUsage()
@@ -153,7 +179,7 @@ class AgentLoop:
                     content="".join(text_parts),
                     tool_calls=tool_calls,
                 )
-                messages.append(assistant_msg)
+                active_session.append_message(assistant_msg)
 
                 # --- 阶段 2：判断本轮是否收敛（无工具调用）---
                 if not tool_calls:
@@ -162,7 +188,7 @@ class AgentLoop:
                     yield _record(TurnEndEvent(run_id=rid, turn_index=turn_index, usage=turn_usage))
                     if steered:
                         for text in steered:
-                            messages.append(Message(role="user", content=text))
+                            active_session.append_message(Message(role="user", content=text))
                         continue
 
                     yield _record(
@@ -181,7 +207,9 @@ class AgentLoop:
                     if cancel_event and cancel_event.is_set():
                         # 即使被取消，也要给尚未执行的 tool_call 补齐 skipped 结果，保持历史合法
                         for remaining in tool_calls[idx:]:
-                            messages.append(_skipped_tool_message(remaining, "Aborted by user."))
+                            active_session.append_message(
+                                _skipped_tool_message(remaining, "Aborted by user.")
+                            )
                         yield _record(
                             TurnEndEvent(run_id=rid, turn_index=turn_index, usage=turn_usage)
                         )
@@ -219,7 +247,7 @@ class AgentLoop:
                         )
                     )
 
-                    messages.append(
+                    active_session.append_message(
                         Message(
                             role="tool",
                             content=result.content,
@@ -248,11 +276,11 @@ class AgentLoop:
                                     duration_ms=0,
                                 )
                             )
-                            messages.append(skipped)
+                            active_session.append_message(skipped)
                         break
 
                 for text in steered_messages:
-                    messages.append(Message(role="user", content=text))
+                    active_session.append_message(Message(role="user", content=text))
 
                 yield _record(TurnEndEvent(run_id=rid, turn_index=turn_index, usage=turn_usage))
 

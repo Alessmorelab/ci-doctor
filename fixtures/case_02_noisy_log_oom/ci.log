@@ -1,0 +1,423 @@
+[00:00:01] Starting CI runner on ubuntu-22.04 (container memory limit: 512MiB)
+[00:00:01] Runner env: PYTHON_VERSION=3.12.4 WORKER_MEM_LIMIT_MB=512
+[00:00:02] Syncing dependencies with uv sync --frozen
+[00:00:02] Installed wheel package-001==1.1.0 (121 KiB)
+[00:00:02] Installed wheel package-002==1.2.0 (122 KiB)
+[00:00:02] Installed wheel package-003==1.3.0 (123 KiB)
+[00:00:02] Installed wheel package-004==1.4.0 (124 KiB)
+[00:00:02] Installed wheel package-005==1.5.0 (125 KiB)
+[00:00:02] Installed wheel package-006==1.6.0 (126 KiB)
+[00:00:02] Installed wheel package-007==1.7.0 (127 KiB)
+[00:00:02] Installed wheel package-008==1.8.0 (128 KiB)
+[00:00:02] Installed wheel package-009==1.0.0 (129 KiB)
+[00:00:02] Installed wheel package-010==1.1.0 (130 KiB)
+[00:00:02] Installed wheel package-011==1.2.0 (131 KiB)
+[00:00:02] Installed wheel package-012==1.3.0 (132 KiB)
+[00:00:02] Installed wheel package-013==1.4.0 (133 KiB)
+[00:00:02] Installed wheel package-014==1.5.0 (134 KiB)
+[00:00:03] Installed wheel package-015==1.6.0 (135 KiB)
+[00:00:03] Installed wheel package-016==1.7.0 (136 KiB)
+[00:00:03] Installed wheel package-017==1.8.0 (137 KiB)
+[00:00:03] Installed wheel package-018==1.0.0 (138 KiB)
+[00:00:03] Installed wheel package-019==1.1.0 (139 KiB)
+[00:00:03] Installed wheel package-020==1.2.0 (140 KiB)
+[00:00:03] Installed wheel package-021==1.3.0 (141 KiB)
+[00:00:03] Installed wheel package-022==1.4.0 (142 KiB)
+[00:00:03] Installed wheel package-023==1.5.0 (143 KiB)
+[00:00:03] Installed wheel package-024==1.6.0 (144 KiB)
+[00:00:03] Installed wheel package-025==1.7.0 (145 KiB)
+[00:00:03] Installed wheel package-026==1.8.0 (146 KiB)
+[00:00:03] Installed wheel package-027==1.0.0 (147 KiB)
+[00:00:03] Installed wheel package-028==1.1.0 (148 KiB)
+[00:00:03] Installed wheel package-029==1.2.0 (149 KiB)
+[00:00:04] Installed wheel package-030==1.3.0 (150 KiB)
+[00:00:04] Installed wheel package-031==1.4.0 (151 KiB)
+[00:00:04] Installed wheel package-032==1.5.0 (152 KiB)
+[00:00:04] Installed wheel package-033==1.6.0 (153 KiB)
+[00:00:04] Installed wheel package-034==1.7.0 (154 KiB)
+[00:00:04] Installed wheel package-035==1.8.0 (155 KiB)
+[00:00:04] Installed wheel package-036==1.0.0 (156 KiB)
+[00:00:04] Installed wheel package-037==1.1.0 (157 KiB)
+[00:00:04] Installed wheel package-038==1.2.0 (158 KiB)
+[00:00:04] Installed wheel package-039==1.3.0 (159 KiB)
+[00:00:04] Installed wheel package-040==1.4.0 (160 KiB)
+[00:00:04] Installed wheel package-041==1.5.0 (161 KiB)
+[00:00:04] Installed wheel package-042==1.6.0 (162 KiB)
+[00:00:04] Installed wheel package-043==1.7.0 (163 KiB)
+[00:00:04] Installed wheel package-044==1.8.0 (164 KiB)
+[00:00:05] Installed wheel package-045==1.0.0 (165 KiB)
+[00:00:05] Installed wheel package-046==1.1.0 (166 KiB)
+[00:00:05] Installed wheel package-047==1.2.0 (167 KiB)
+[00:00:05] Installed wheel package-048==1.3.0 (168 KiB)
+[00:00:05] Installed wheel package-049==1.4.0 (169 KiB)
+[00:00:05] Installed wheel package-050==1.5.0 (170 KiB)
+[00:00:05] Installed wheel package-051==1.6.0 (171 KiB)
+[00:00:05] Installed wheel package-052==1.7.0 (172 KiB)
+[00:00:05] Installed wheel package-053==1.8.0 (173 KiB)
+[00:00:05] Installed wheel package-054==1.0.0 (174 KiB)
+[00:00:05] Installed wheel package-055==1.1.0 (175 KiB)
+[00:00:05] Installed wheel package-056==1.2.0 (176 KiB)
+[00:00:05] Installed wheel package-057==1.3.0 (177 KiB)
+[00:00:05] Installed wheel package-058==1.4.0 (178 KiB)
+[00:00:05] Installed wheel package-059==1.5.0 (179 KiB)
+[00:00:06] Installed wheel package-060==1.6.0 (180 KiB)
+[00:00:07] Running ruff check src/ tests/ -> 0 errors
+[00:00:08] Running pytest -v --tb=short
+[00:00:08] tests/test_unit_001.py::test_ok PASSED [   0%]
+[00:00:08] tests/test_unit_002.py::test_ok PASSED [   1%]
+[00:00:08] tests/test_unit_003.py::test_ok PASSED [   2%]
+[00:00:08] tests/test_unit_004.py::test_ok PASSED [   3%]
+[00:00:08] tests/test_unit_005.py::test_ok PASSED [   4%]
+[00:00:08] tests/test_unit_006.py::test_ok PASSED [   5%]
+[00:00:08] tests/test_unit_007.py::test_ok PASSED [   5%]
+[00:00:08] tests/test_unit_008.py::test_ok PASSED [   6%]
+[00:00:08] tests/test_unit_009.py::test_ok PASSED [   7%]
+[00:00:09] tests/test_unit_010.py::test_ok PASSED [   8%]
+[00:00:09] tests/test_unit_011.py::test_ok PASSED [   9%]
+[00:00:09] tests/test_unit_012.py::test_ok PASSED [  10%]
+[00:00:09] tests/test_unit_013.py::test_ok PASSED [  10%]
+[00:00:09] tests/test_unit_014.py::test_ok PASSED [  11%]
+[00:00:09] tests/test_unit_015.py::test_ok PASSED [  12%]
+[00:00:09] tests/test_unit_016.py::test_ok PASSED [  13%]
+[00:00:09] tests/test_unit_017.py::test_ok PASSED [  14%]
+[00:00:09] tests/test_unit_018.py::test_ok PASSED [  15%]
+[00:00:09] tests/test_unit_019.py::test_ok PASSED [  15%]
+[00:00:10] tests/test_unit_020.py::test_ok PASSED [  16%]
+[00:00:10] tests/test_unit_021.py::test_ok PASSED [  17%]
+[00:00:10] tests/test_unit_022.py::test_ok PASSED [  18%]
+[00:00:10] tests/test_unit_023.py::test_ok PASSED [  19%]
+[00:00:10] tests/test_unit_024.py::test_ok PASSED [  20%]
+[00:00:10] tests/test_unit_025.py::test_ok PASSED [  21%]
+[00:00:10] tests/test_unit_026.py::test_ok PASSED [  21%]
+[00:00:10] tests/test_unit_027.py::test_ok PASSED [  22%]
+[00:00:10] tests/test_unit_028.py::test_ok PASSED [  23%]
+[00:00:10] tests/test_unit_029.py::test_ok PASSED [  24%]
+[00:00:11] tests/test_unit_030.py::test_ok PASSED [  25%]
+[00:00:11] tests/test_unit_031.py::test_ok PASSED [  26%]
+[00:00:11] tests/test_unit_032.py::test_ok PASSED [  26%]
+[00:00:11] tests/test_unit_033.py::test_ok PASSED [  27%]
+[00:00:11] tests/test_unit_034.py::test_ok PASSED [  28%]
+[00:00:11] tests/test_unit_035.py::test_ok PASSED [  29%]
+[00:00:11] tests/test_unit_036.py::test_ok PASSED [  30%]
+[00:00:11] tests/test_unit_037.py::test_ok PASSED [  31%]
+[00:00:11] tests/test_unit_038.py::test_ok PASSED [  31%]
+[00:00:11] tests/test_unit_039.py::test_ok PASSED [  32%]
+[00:00:12] tests/test_unit_040.py::test_ok PASSED [  33%]
+[00:00:12] tests/test_unit_041.py::test_ok PASSED [  34%]
+[00:00:12] tests/test_unit_042.py::test_ok PASSED [  35%]
+[00:00:12] tests/test_unit_043.py::test_ok PASSED [  36%]
+[00:00:12] tests/test_unit_044.py::test_ok PASSED [  36%]
+[00:00:12] tests/test_unit_045.py::test_ok PASSED [  37%]
+[00:00:12] tests/test_unit_046.py::test_ok PASSED [  38%]
+[00:00:12] tests/test_unit_047.py::test_ok PASSED [  39%]
+[00:00:12] tests/test_unit_048.py::test_ok PASSED [  40%]
+[00:00:12] tests/test_unit_049.py::test_ok PASSED [  41%]
+[00:00:13] tests/test_unit_050.py::test_ok PASSED [  42%]
+[00:00:13] tests/test_unit_051.py::test_ok PASSED [  42%]
+[00:00:13] tests/test_unit_052.py::test_ok PASSED [  43%]
+[00:00:13] tests/test_unit_053.py::test_ok PASSED [  44%]
+[00:00:13] tests/test_unit_054.py::test_ok PASSED [  45%]
+[00:00:13] tests/test_unit_055.py::test_ok PASSED [  46%]
+[00:00:13] tests/test_unit_056.py::test_ok PASSED [  47%]
+[00:00:13] tests/test_unit_057.py::test_ok PASSED [  47%]
+[00:00:13] tests/test_unit_058.py::test_ok PASSED [  48%]
+[00:00:13] tests/test_unit_059.py::test_ok PASSED [  49%]
+[00:00:14] tests/test_unit_060.py::test_ok PASSED [  50%]
+[00:00:14] tests/test_unit_061.py::test_ok PASSED [  51%]
+[00:00:14] tests/test_unit_062.py::test_ok PASSED [  52%]
+[00:00:14] tests/test_unit_063.py::test_ok PASSED [  52%]
+[00:00:14] tests/test_unit_064.py::test_ok PASSED [  53%]
+[00:00:14] tests/test_unit_065.py::test_ok PASSED [  54%]
+[00:00:14] tests/test_unit_066.py::test_ok PASSED [  55%]
+[00:00:14] tests/test_unit_067.py::test_ok PASSED [  56%]
+[00:00:14] tests/test_unit_068.py::test_ok PASSED [  57%]
+[00:00:14] tests/test_unit_069.py::test_ok PASSED [  57%]
+[00:00:15] tests/test_unit_070.py::test_ok PASSED [  58%]
+[00:00:15] tests/test_unit_071.py::test_ok PASSED [  59%]
+[00:00:15] tests/test_unit_072.py::test_ok PASSED [  60%]
+[00:00:15] tests/test_unit_073.py::test_ok PASSED [  61%]
+[00:00:15] tests/test_unit_074.py::test_ok PASSED [  62%]
+[00:00:15] tests/test_unit_075.py::test_ok PASSED [  63%]
+[00:00:15] tests/test_unit_076.py::test_ok PASSED [  63%]
+[00:00:15] tests/test_unit_077.py::test_ok PASSED [  64%]
+[00:00:15] tests/test_unit_078.py::test_ok PASSED [  65%]
+[00:00:15] tests/test_unit_079.py::test_ok PASSED [  66%]
+[00:00:16] tests/test_unit_080.py::test_ok PASSED [  67%]
+[00:00:16] tests/test_unit_081.py::test_ok PASSED [  68%]
+[00:00:16] tests/test_unit_082.py::test_ok PASSED [  68%]
+[00:00:16] tests/test_unit_083.py::test_ok PASSED [  69%]
+[00:00:16] tests/test_unit_084.py::test_ok PASSED [  70%]
+[00:00:16] tests/test_unit_085.py::test_ok PASSED [  71%]
+[00:00:16] tests/test_unit_086.py::test_ok PASSED [  72%]
+[00:00:16] tests/test_unit_087.py::test_ok PASSED [  73%]
+[00:00:16] tests/test_unit_088.py::test_ok PASSED [  73%]
+[00:00:16] tests/test_unit_089.py::test_ok PASSED [  74%]
+[00:00:17] tests/test_unit_090.py::test_ok PASSED [  75%]
+[00:00:17] tests/test_unit_091.py::test_ok PASSED [  76%]
+[00:00:17] tests/test_unit_092.py::test_ok PASSED [  77%]
+[00:00:17] tests/test_unit_093.py::test_ok PASSED [  78%]
+[00:00:17] tests/test_unit_094.py::test_ok PASSED [  78%]
+[00:00:17] tests/test_unit_095.py::test_ok PASSED [  79%]
+[00:00:17] tests/test_unit_096.py::test_ok PASSED [  80%]
+[00:00:17] tests/test_unit_097.py::test_ok PASSED [  81%]
+[00:00:17] tests/test_unit_098.py::test_ok PASSED [  82%]
+[00:00:17] tests/test_unit_099.py::test_ok PASSED [  83%]
+[00:00:18] tests/test_unit_100.py::test_ok PASSED [  84%]
+[00:00:18] tests/test_unit_101.py::test_ok PASSED [  84%]
+[00:00:18] tests/test_unit_102.py::test_ok PASSED [  85%]
+[00:00:18] tests/test_unit_103.py::test_ok PASSED [  86%]
+[00:00:18] tests/test_unit_104.py::test_ok PASSED [  87%]
+[00:00:18] tests/test_unit_105.py::test_ok PASSED [  88%]
+[00:00:18] tests/test_unit_106.py::test_ok PASSED [  89%]
+[00:00:18] tests/test_unit_107.py::test_ok PASSED [  89%]
+[00:00:18] tests/test_unit_108.py::test_ok PASSED [  90%]
+[00:00:18] tests/test_unit_109.py::test_ok PASSED [  91%]
+[00:00:19] tests/test_unit_110.py::test_ok PASSED [  92%]
+[00:00:19] tests/test_unit_111.py::test_ok PASSED [  93%]
+[00:00:19] tests/test_unit_112.py::test_ok PASSED [  94%]
+[00:00:19] tests/test_unit_113.py::test_ok PASSED [  94%]
+[00:00:19] tests/test_unit_114.py::test_ok PASSED [  95%]
+[00:00:19] tests/test_unit_115.py::test_ok PASSED [  96%]
+[00:00:19] tests/test_unit_116.py::test_ok PASSED [  97%]
+[00:00:19] tests/test_unit_117.py::test_ok PASSED [  98%]
+[00:00:19] tests/test_unit_118.py::test_ok PASSED [  99%]
+[00:00:22] tests/test_batch_importer.py::test_import_large_catalog_stream RUNNING
+[00:00:22] INFO importer.batch_worker: Batch batch-001 finished; cache_entries=500 rss_mb=66
+[00:00:22] INFO importer.batch_worker: Batch batch-002 finished; cache_entries=1000 rss_mb=68
+[00:00:22] INFO importer.batch_worker: Batch batch-003 finished; cache_entries=1500 rss_mb=70
+[00:00:22] INFO importer.batch_worker: Batch batch-004 finished; cache_entries=2000 rss_mb=72
+[00:00:22] INFO importer.batch_worker: Batch batch-005 finished; cache_entries=2500 rss_mb=74
+[00:00:22] INFO importer.batch_worker: Batch batch-006 finished; cache_entries=3000 rss_mb=76
+[00:00:22] INFO importer.batch_worker: Batch batch-007 finished; cache_entries=3500 rss_mb=78
+[00:00:22] INFO importer.batch_worker: Batch batch-008 finished; cache_entries=4000 rss_mb=80
+[00:00:22] INFO importer.batch_worker: Batch batch-009 finished; cache_entries=4500 rss_mb=82
+[00:00:23] INFO importer.batch_worker: Batch batch-010 finished; cache_entries=5000 rss_mb=84
+[00:00:23] INFO importer.batch_worker: Batch batch-011 finished; cache_entries=5500 rss_mb=86
+[00:00:23] INFO importer.batch_worker: Batch batch-012 finished; cache_entries=6000 rss_mb=88
+[00:00:23] INFO importer.batch_worker: Batch batch-013 finished; cache_entries=6500 rss_mb=90
+[00:00:23] INFO importer.batch_worker: Batch batch-014 finished; cache_entries=7000 rss_mb=92
+[00:00:23] INFO importer.batch_worker: Batch batch-015 finished; cache_entries=7500 rss_mb=94
+[00:00:23] INFO importer.batch_worker: Batch batch-016 finished; cache_entries=8000 rss_mb=96
+[00:00:23] INFO importer.batch_worker: Batch batch-017 finished; cache_entries=8500 rss_mb=98
+[00:00:23] INFO importer.batch_worker: Batch batch-018 finished; cache_entries=9000 rss_mb=100
+[00:00:23] INFO importer.batch_worker: Batch batch-019 finished; cache_entries=9500 rss_mb=102
+[00:00:24] INFO importer.batch_worker: Batch batch-020 finished; cache_entries=10000 rss_mb=104
+[00:00:24] INFO importer.batch_worker: Batch batch-021 finished; cache_entries=10500 rss_mb=106
+[00:00:24] INFO importer.batch_worker: Batch batch-022 finished; cache_entries=11000 rss_mb=108
+[00:00:24] INFO importer.batch_worker: Batch batch-023 finished; cache_entries=11500 rss_mb=110
+[00:00:24] INFO importer.batch_worker: Batch batch-024 finished; cache_entries=12000 rss_mb=112
+[00:00:24] INFO importer.batch_worker: Batch batch-025 finished; cache_entries=12500 rss_mb=114
+[00:00:24] INFO importer.batch_worker: Batch batch-026 finished; cache_entries=13000 rss_mb=116
+[00:00:24] INFO importer.batch_worker: Batch batch-027 finished; cache_entries=13500 rss_mb=118
+[00:00:24] INFO importer.batch_worker: Batch batch-028 finished; cache_entries=14000 rss_mb=120
+[00:00:24] INFO importer.batch_worker: Batch batch-029 finished; cache_entries=14500 rss_mb=122
+[00:00:25] INFO importer.batch_worker: Batch batch-030 finished; cache_entries=15000 rss_mb=124
+[00:00:25] INFO importer.batch_worker: Batch batch-031 finished; cache_entries=15500 rss_mb=126
+[00:00:25] INFO importer.batch_worker: Batch batch-032 finished; cache_entries=16000 rss_mb=128
+[00:00:25] INFO importer.batch_worker: Batch batch-033 finished; cache_entries=16500 rss_mb=130
+[00:00:25] INFO importer.batch_worker: Batch batch-034 finished; cache_entries=17000 rss_mb=132
+[00:00:25] INFO importer.batch_worker: Batch batch-035 finished; cache_entries=17500 rss_mb=134
+[00:00:25] INFO importer.batch_worker: Batch batch-036 finished; cache_entries=18000 rss_mb=136
+[00:00:25] INFO importer.batch_worker: Batch batch-037 finished; cache_entries=18500 rss_mb=138
+[00:00:25] INFO importer.batch_worker: Batch batch-038 finished; cache_entries=19000 rss_mb=140
+[00:00:25] INFO importer.batch_worker: Batch batch-039 finished; cache_entries=19500 rss_mb=142
+[00:00:26] INFO importer.batch_worker: Batch batch-040 finished; cache_entries=20000 rss_mb=144
+[00:00:26] INFO importer.batch_worker: Batch batch-041 finished; cache_entries=20500 rss_mb=146
+[00:00:26] INFO importer.batch_worker: Batch batch-042 finished; cache_entries=21000 rss_mb=148
+[00:00:26] INFO importer.batch_worker: Batch batch-043 finished; cache_entries=21500 rss_mb=150
+[00:00:26] INFO importer.batch_worker: Batch batch-044 finished; cache_entries=22000 rss_mb=152
+[00:00:26] INFO importer.batch_worker: Batch batch-045 finished; cache_entries=22500 rss_mb=154
+[00:00:26] INFO importer.batch_worker: Batch batch-046 finished; cache_entries=23000 rss_mb=156
+[00:00:26] INFO importer.batch_worker: Batch batch-047 finished; cache_entries=23500 rss_mb=158
+[00:00:26] INFO importer.batch_worker: Batch batch-048 finished; cache_entries=24000 rss_mb=160
+[00:00:26] INFO importer.batch_worker: Batch batch-049 finished; cache_entries=24500 rss_mb=162
+[00:00:27] INFO importer.batch_worker: Batch batch-050 finished; cache_entries=25000 rss_mb=164
+[00:00:27] INFO importer.batch_worker: Batch batch-051 finished; cache_entries=25500 rss_mb=166
+[00:00:27] INFO importer.batch_worker: Batch batch-052 finished; cache_entries=26000 rss_mb=168
+[00:00:27] INFO importer.batch_worker: Batch batch-053 finished; cache_entries=26500 rss_mb=170
+[00:00:27] INFO importer.batch_worker: Batch batch-054 finished; cache_entries=27000 rss_mb=172
+[00:00:27] INFO importer.batch_worker: Batch batch-055 finished; cache_entries=27500 rss_mb=174
+[00:00:27] INFO importer.batch_worker: Batch batch-056 finished; cache_entries=28000 rss_mb=176
+[00:00:27] INFO importer.batch_worker: Batch batch-057 finished; cache_entries=28500 rss_mb=178
+[00:00:27] INFO importer.batch_worker: Batch batch-058 finished; cache_entries=29000 rss_mb=180
+[00:00:27] INFO importer.batch_worker: Batch batch-059 finished; cache_entries=29500 rss_mb=182
+[00:00:28] INFO importer.batch_worker: Batch batch-060 finished; cache_entries=30000 rss_mb=184
+[00:00:28] INFO importer.batch_worker: Batch batch-061 finished; cache_entries=30500 rss_mb=186
+[00:00:28] INFO importer.batch_worker: Batch batch-062 finished; cache_entries=31000 rss_mb=188
+[00:00:28] INFO importer.batch_worker: Batch batch-063 finished; cache_entries=31500 rss_mb=190
+[00:00:28] INFO importer.batch_worker: Batch batch-064 finished; cache_entries=32000 rss_mb=192
+[00:00:28] INFO importer.batch_worker: Batch batch-065 finished; cache_entries=32500 rss_mb=194
+[00:00:28] INFO importer.batch_worker: Batch batch-066 finished; cache_entries=33000 rss_mb=196
+[00:00:28] INFO importer.batch_worker: Batch batch-067 finished; cache_entries=33500 rss_mb=198
+[00:00:28] INFO importer.batch_worker: Batch batch-068 finished; cache_entries=34000 rss_mb=200
+[00:00:28] INFO importer.batch_worker: Batch batch-069 finished; cache_entries=34500 rss_mb=202
+[00:00:29] INFO importer.batch_worker: Batch batch-070 finished; cache_entries=35000 rss_mb=204
+[00:00:29] INFO importer.batch_worker: Batch batch-071 finished; cache_entries=35500 rss_mb=206
+[00:00:29] INFO importer.batch_worker: Batch batch-072 finished; cache_entries=36000 rss_mb=208
+[00:00:29] INFO importer.batch_worker: Batch batch-073 finished; cache_entries=36500 rss_mb=210
+[00:00:29] INFO importer.batch_worker: Batch batch-074 finished; cache_entries=37000 rss_mb=212
+[00:00:29] INFO importer.batch_worker: Batch batch-075 finished; cache_entries=37500 rss_mb=214
+[00:00:29] INFO importer.batch_worker: Batch batch-076 finished; cache_entries=38000 rss_mb=216
+[00:00:29] INFO importer.batch_worker: Batch batch-077 finished; cache_entries=38500 rss_mb=218
+[00:00:29] INFO importer.batch_worker: Batch batch-078 finished; cache_entries=39000 rss_mb=220
+[00:00:29] INFO importer.batch_worker: Batch batch-079 finished; cache_entries=39500 rss_mb=222
+[00:00:30] INFO importer.batch_worker: Batch batch-080 finished; cache_entries=40000 rss_mb=224
+[00:00:30] INFO importer.batch_worker: Batch batch-081 finished; cache_entries=40500 rss_mb=226
+[00:00:30] INFO importer.batch_worker: Batch batch-082 finished; cache_entries=41000 rss_mb=228
+[00:00:30] INFO importer.batch_worker: Batch batch-083 finished; cache_entries=41500 rss_mb=230
+[00:00:30] INFO importer.batch_worker: Batch batch-084 finished; cache_entries=42000 rss_mb=232
+[00:00:30] INFO importer.batch_worker: Batch batch-085 finished; cache_entries=42500 rss_mb=234
+[00:00:30] INFO importer.batch_worker: Batch batch-086 finished; cache_entries=43000 rss_mb=236
+[00:00:30] INFO importer.batch_worker: Batch batch-087 finished; cache_entries=43500 rss_mb=238
+[00:00:30] INFO importer.batch_worker: Batch batch-088 finished; cache_entries=44000 rss_mb=240
+[00:00:30] INFO importer.batch_worker: Batch batch-089 finished; cache_entries=44500 rss_mb=242
+[00:00:31] INFO importer.batch_worker: Batch batch-090 finished; cache_entries=45000 rss_mb=244
+[00:00:31] INFO importer.batch_worker: Batch batch-091 finished; cache_entries=45500 rss_mb=246
+[00:00:31] INFO importer.batch_worker: Batch batch-092 finished; cache_entries=46000 rss_mb=248
+[00:00:31] INFO importer.batch_worker: Batch batch-093 finished; cache_entries=46500 rss_mb=250
+[00:00:31] INFO importer.batch_worker: Batch batch-094 finished; cache_entries=47000 rss_mb=252
+[00:00:31] INFO importer.batch_worker: Batch batch-095 finished; cache_entries=47500 rss_mb=254
+[00:00:31] INFO importer.batch_worker: Batch batch-096 finished; cache_entries=48000 rss_mb=256
+[00:00:31] INFO importer.batch_worker: Batch batch-097 finished; cache_entries=48500 rss_mb=258
+[00:00:31] INFO importer.batch_worker: Batch batch-098 finished; cache_entries=49000 rss_mb=260
+[00:00:31] INFO importer.batch_worker: Batch batch-099 finished; cache_entries=49500 rss_mb=262
+[00:00:32] INFO importer.batch_worker: Batch batch-100 finished; cache_entries=50000 rss_mb=264
+[00:00:32] INFO importer.batch_worker: Batch batch-101 finished; cache_entries=50500 rss_mb=266
+[00:00:32] INFO importer.batch_worker: Batch batch-102 finished; cache_entries=51000 rss_mb=268
+[00:00:32] INFO importer.batch_worker: Batch batch-103 finished; cache_entries=51500 rss_mb=270
+[00:00:32] INFO importer.batch_worker: Batch batch-104 finished; cache_entries=52000 rss_mb=272
+[00:00:32] INFO importer.batch_worker: Batch batch-105 finished; cache_entries=52500 rss_mb=274
+[00:00:32] INFO importer.batch_worker: Batch batch-106 finished; cache_entries=53000 rss_mb=276
+[00:00:32] INFO importer.batch_worker: Batch batch-107 finished; cache_entries=53500 rss_mb=278
+[00:00:32] INFO importer.batch_worker: Batch batch-108 finished; cache_entries=54000 rss_mb=280
+[00:00:32] INFO importer.batch_worker: Batch batch-109 finished; cache_entries=54500 rss_mb=282
+[00:00:33] INFO importer.batch_worker: Batch batch-110 finished; cache_entries=55000 rss_mb=284
+[00:00:33] INFO importer.batch_worker: Batch batch-111 finished; cache_entries=55500 rss_mb=286
+[00:00:33] INFO importer.batch_worker: Batch batch-112 finished; cache_entries=56000 rss_mb=288
+[00:00:33] INFO importer.batch_worker: Batch batch-113 finished; cache_entries=56500 rss_mb=290
+[00:00:33] INFO importer.batch_worker: Batch batch-114 finished; cache_entries=57000 rss_mb=292
+[00:00:33] INFO importer.batch_worker: Batch batch-115 finished; cache_entries=57500 rss_mb=294
+[00:00:33] INFO importer.batch_worker: Batch batch-116 finished; cache_entries=58000 rss_mb=296
+[00:00:33] INFO importer.batch_worker: Batch batch-117 finished; cache_entries=58500 rss_mb=298
+[00:00:33] INFO importer.batch_worker: Batch batch-118 finished; cache_entries=59000 rss_mb=300
+[00:00:33] INFO importer.batch_worker: Batch batch-119 finished; cache_entries=59500 rss_mb=302
+[00:00:34] INFO importer.batch_worker: Batch batch-120 finished; cache_entries=60000 rss_mb=304
+[00:00:34] INFO importer.batch_worker: Batch batch-121 finished; cache_entries=60500 rss_mb=306
+[00:00:34] INFO importer.batch_worker: Batch batch-122 finished; cache_entries=61000 rss_mb=308
+[00:00:34] INFO importer.batch_worker: Batch batch-123 finished; cache_entries=61500 rss_mb=310
+[00:00:34] INFO importer.batch_worker: Batch batch-124 finished; cache_entries=62000 rss_mb=312
+[00:00:34] INFO importer.batch_worker: Batch batch-125 finished; cache_entries=62500 rss_mb=314
+[00:00:34] INFO importer.batch_worker: Batch batch-126 finished; cache_entries=63000 rss_mb=316
+[00:00:34] INFO importer.batch_worker: Batch batch-127 finished; cache_entries=63500 rss_mb=318
+[00:00:34] INFO importer.batch_worker: Batch batch-128 finished; cache_entries=64000 rss_mb=320
+[00:00:34] INFO importer.batch_worker: Batch batch-129 finished; cache_entries=64500 rss_mb=322
+[00:00:35] INFO importer.batch_worker: Batch batch-130 finished; cache_entries=65000 rss_mb=324
+[00:00:35] INFO importer.batch_worker: Batch batch-131 finished; cache_entries=65500 rss_mb=326
+[00:00:35] INFO importer.batch_worker: Batch batch-132 finished; cache_entries=66000 rss_mb=328
+[00:00:35] INFO importer.batch_worker: Batch batch-133 finished; cache_entries=66500 rss_mb=330
+[00:00:35] INFO importer.batch_worker: Batch batch-134 finished; cache_entries=67000 rss_mb=332
+[00:00:35] INFO importer.batch_worker: Batch batch-135 finished; cache_entries=67500 rss_mb=334
+[00:00:35] INFO importer.batch_worker: Batch batch-136 finished; cache_entries=68000 rss_mb=336
+[00:00:35] INFO importer.batch_worker: Batch batch-137 finished; cache_entries=68500 rss_mb=338
+[00:00:35] INFO importer.batch_worker: Batch batch-138 finished; cache_entries=69000 rss_mb=340
+[00:00:35] INFO importer.batch_worker: Batch batch-139 finished; cache_entries=69500 rss_mb=342
+[00:00:36] INFO importer.batch_worker: Batch batch-140 finished; cache_entries=70000 rss_mb=344
+[00:00:36] INFO importer.batch_worker: Batch batch-141 finished; cache_entries=70500 rss_mb=346
+[00:00:36] INFO importer.batch_worker: Batch batch-142 finished; cache_entries=71000 rss_mb=348
+[00:00:36] INFO importer.batch_worker: Batch batch-143 finished; cache_entries=71500 rss_mb=350
+[00:00:36] INFO importer.batch_worker: Batch batch-144 finished; cache_entries=72000 rss_mb=352
+[00:00:36] INFO importer.batch_worker: Batch batch-145 finished; cache_entries=72500 rss_mb=354
+[00:00:36] INFO importer.batch_worker: Batch batch-146 finished; cache_entries=73000 rss_mb=356
+[00:00:36] INFO importer.batch_worker: Batch batch-147 finished; cache_entries=73500 rss_mb=358
+[00:00:36] INFO importer.batch_worker: Batch batch-148 finished; cache_entries=74000 rss_mb=360
+[00:00:36] INFO importer.batch_worker: Batch batch-149 finished; cache_entries=74500 rss_mb=362
+[00:00:37] INFO importer.batch_worker: Batch batch-150 finished; cache_entries=75000 rss_mb=364
+[00:00:37] INFO importer.batch_worker: Batch batch-151 finished; cache_entries=75500 rss_mb=366
+[00:00:37] INFO importer.batch_worker: Batch batch-152 finished; cache_entries=76000 rss_mb=368
+[00:00:37] INFO importer.batch_worker: Batch batch-153 finished; cache_entries=76500 rss_mb=370
+[00:00:37] INFO importer.batch_worker: Batch batch-154 finished; cache_entries=77000 rss_mb=372
+[00:00:37] INFO importer.batch_worker: Batch batch-155 finished; cache_entries=77500 rss_mb=374
+[00:00:37] INFO importer.batch_worker: Batch batch-156 finished; cache_entries=78000 rss_mb=376
+[00:00:37] INFO importer.batch_worker: Batch batch-157 finished; cache_entries=78500 rss_mb=378
+[00:00:37] INFO importer.batch_worker: Batch batch-158 finished; cache_entries=79000 rss_mb=380
+[00:00:37] INFO importer.batch_worker: Batch batch-159 finished; cache_entries=79500 rss_mb=382
+[00:00:38] INFO importer.batch_worker: Batch batch-160 finished; cache_entries=80000 rss_mb=384
+[00:00:38] INFO importer.batch_worker: Batch batch-161 finished; cache_entries=80500 rss_mb=386
+[00:00:38] INFO importer.batch_worker: Batch batch-162 finished; cache_entries=81000 rss_mb=388
+[00:00:38] INFO importer.batch_worker: Batch batch-163 finished; cache_entries=81500 rss_mb=390
+[00:00:38] INFO importer.batch_worker: Batch batch-164 finished; cache_entries=82000 rss_mb=392
+[00:00:38] INFO importer.batch_worker: Batch batch-165 finished; cache_entries=82500 rss_mb=394
+[00:00:38] INFO importer.batch_worker: Batch batch-166 finished; cache_entries=83000 rss_mb=396
+[00:00:38] INFO importer.batch_worker: Batch batch-167 finished; cache_entries=83500 rss_mb=398
+[00:00:38] INFO importer.batch_worker: Batch batch-168 finished; cache_entries=84000 rss_mb=400
+[00:00:38] INFO importer.batch_worker: Batch batch-169 finished; cache_entries=84500 rss_mb=402
+[00:00:39] INFO importer.batch_worker: Batch batch-170 finished; cache_entries=85000 rss_mb=404
+[00:00:39] INFO importer.batch_worker: Batch batch-171 finished; cache_entries=85500 rss_mb=406
+[00:00:39] INFO importer.batch_worker: Batch batch-172 finished; cache_entries=86000 rss_mb=408
+[00:00:39] INFO importer.batch_worker: Batch batch-173 finished; cache_entries=86500 rss_mb=410
+[00:00:39] INFO importer.batch_worker: Batch batch-174 finished; cache_entries=87000 rss_mb=412
+[00:00:39] INFO importer.batch_worker: Batch batch-175 finished; cache_entries=87500 rss_mb=414
+[00:00:39] INFO importer.batch_worker: Batch batch-176 finished; cache_entries=88000 rss_mb=416
+[00:00:39] INFO importer.batch_worker: Batch batch-177 finished; cache_entries=88500 rss_mb=418
+[00:00:39] INFO importer.batch_worker: Batch batch-178 finished; cache_entries=89000 rss_mb=420
+[00:00:39] INFO importer.batch_worker: Batch batch-179 finished; cache_entries=89500 rss_mb=422
+[00:00:40] INFO importer.batch_worker: Batch batch-180 finished; cache_entries=90000 rss_mb=424
+[00:00:40] INFO importer.batch_worker: Batch batch-181 finished; cache_entries=90500 rss_mb=426
+[00:00:40] INFO importer.batch_worker: Batch batch-182 finished; cache_entries=91000 rss_mb=428
+[00:00:40] INFO importer.batch_worker: Batch batch-183 finished; cache_entries=91500 rss_mb=430
+[00:00:40] INFO importer.batch_worker: Batch batch-184 finished; cache_entries=92000 rss_mb=432
+[00:00:40] INFO importer.batch_worker: Batch batch-185 finished; cache_entries=92500 rss_mb=434
+[00:00:40] INFO importer.batch_worker: Batch batch-186 finished; cache_entries=93000 rss_mb=436
+[00:00:40] INFO importer.batch_worker: Batch batch-187 finished; cache_entries=93500 rss_mb=438
+[00:00:40] INFO importer.batch_worker: Batch batch-188 finished; cache_entries=94000 rss_mb=440
+[00:00:40] INFO importer.batch_worker: Batch batch-189 finished; cache_entries=94500 rss_mb=442
+[00:00:41] INFO importer.batch_worker: Batch batch-190 finished; cache_entries=95000 rss_mb=444
+[00:00:41] INFO importer.batch_worker: Batch batch-191 finished; cache_entries=95500 rss_mb=446
+[00:00:41] INFO importer.batch_worker: Batch batch-192 finished; cache_entries=96000 rss_mb=448
+[00:00:41] INFO importer.batch_worker: Batch batch-193 finished; cache_entries=96500 rss_mb=450
+[00:00:41] INFO importer.batch_worker: Batch batch-194 finished; cache_entries=97000 rss_mb=452
+[00:00:41] INFO importer.batch_worker: Batch batch-195 finished; cache_entries=97500 rss_mb=454
+[00:00:41] INFO importer.batch_worker: Batch batch-196 finished; cache_entries=98000 rss_mb=456
+[00:00:41] INFO importer.batch_worker: Batch batch-197 finished; cache_entries=98500 rss_mb=458
+[00:00:41] INFO importer.batch_worker: Batch batch-198 finished; cache_entries=99000 rss_mb=460
+[00:00:41] INFO importer.batch_worker: Batch batch-199 finished; cache_entries=99500 rss_mb=462
+[00:00:42] INFO importer.batch_worker: Batch batch-200 finished; cache_entries=100000 rss_mb=464
+[00:00:43] WARNING kernel.cgroup: Memory usage 498MiB / 512MiB (97.3%) - approaching OOM limit
+[00:00:44] ERROR importer.runner: Worker pid=4182 killed by OOM killer (SIGKILL, exit code 137) during batch-201
+[00:00:44] ERROR importer.runner: Last reported batch_worker state: cache_entries=100000 rss_mb=464MiB
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-01
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-02
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-03
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-04
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-05
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-06
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-07
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-08
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-09
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-10
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-11
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-12
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-13
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-14
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-15
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-16
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-17
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-18
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-19
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-20
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-21
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-22
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-23
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-24
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-25
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-26
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-27
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-28
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-29
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-30
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-31
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-32
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-33
+[00:00:45] DEBUG teardown: cleaning temp shard /tmp/ci-shard-34
+[00:00:46] FAILED tests/test_batch_importer.py::test_import_large_catalog_stream - SubprocessExitError: exit code 137
+[00:00:46] Process exited with code 1

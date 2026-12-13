@@ -16,12 +16,14 @@ if str(_SRC_DIR) not in sys.path:
 from core.events import (
     AgentEndEvent,
     AgentStartEvent,
+    CompactionEvent,
     MessageUpdateEvent,
     ToolExecutionEndEvent,
     ToolExecutionStartEvent,
     TurnStartEvent,
 )
 from core.loop import AgentLoop
+from core.session import SessionManager
 from core.tools import ToolExecutor
 from diagnosis.tools import build_diagnosis_tools
 from llm.provider import DASHSCOPE_BASE_URL, OpenAICompatibleProvider
@@ -55,7 +57,14 @@ def _load_dotenv(env_path: Path) -> None:
             os.environ.setdefault(key, value)
 
 
-async def run_cli(fixture_dir: Path, task: str, max_turns: int, model: str | None) -> None:
+async def run_cli(
+    fixture_dir: Path,
+    task: str,
+    max_turns: int,
+    model: str | None,
+    resume_session: Path | None = None,
+    compact_threshold: int | None = None,
+) -> None:
     console = Console()
     _load_dotenv(Path.cwd() / ".env")
 
@@ -75,7 +84,18 @@ async def run_cli(fixture_dir: Path, task: str, max_turns: int, model: str | Non
         raise SystemExit(1)
 
     run_id = f"run-{uuid4().hex[:8]}"
-    event_log_path = Path.cwd() / "runs" / run_id / "events.jsonl"
+    run_dir = Path.cwd() / "runs" / run_id
+    event_log_path = run_dir / "events.jsonl"
+
+    if resume_session is not None:
+        if not resume_session.exists():
+            console.print(f"[bold red]会话文件不存在：[/bold red]{resume_session}")
+            raise SystemExit(1)
+        session = SessionManager.load(resume_session)
+        session_path = resume_session
+    else:
+        session_path = run_dir / "session.jsonl"
+        session = SessionManager(path=session_path)
 
     provider = OpenAICompatibleProvider(
         api_key=api_key,
@@ -95,14 +115,21 @@ async def run_cli(fixture_dir: Path, task: str, max_turns: int, model: str | Non
         run_id=run_id,
         max_turns=max_turns,
         event_log_path=event_log_path,
+        session=session,
+        compaction_threshold_tokens=compact_threshold,
     ):
         if isinstance(event, AgentStartEvent):
+            resume_line = (
+                f"\n[bold]Resumed:[/bold] {resume_session} (leaf={session.leaf_id})"
+                if resume_session is not None
+                else ""
+            )
             console.print(
                 Panel.fit(
                     f"[bold]Run ID:[/bold] {event.run_id}\n"
                     f"[bold]Model:[/bold] {chosen_model}\n"
                     f"[bold]Fixture:[/bold] {fixture_dir}\n"
-                    f"[bold]Task:[/bold] {event.task}",
+                    f"[bold]Task:[/bold] {event.task}{resume_line}",
                     title="ci-doctor",
                     border_style="cyan",
                 )
@@ -112,6 +139,15 @@ async def run_cli(fixture_dir: Path, task: str, max_turns: int, model: str | Non
                 console.print()
                 streaming_text = False
             console.rule(f"[bold blue]Turn {event.turn_index}[/bold blue]")
+        elif isinstance(event, CompactionEvent):
+            if streaming_text:
+                console.print()
+                streaming_text = False
+            console.print(
+                f"  [bold magenta]⚡ Compaction[/bold magenta] "
+                f"{event.before_tokens} → {event.after_tokens} est. tokens "
+                f"[dim](first_kept={event.first_kept_id})[/dim]"
+            )
         elif isinstance(event, MessageUpdateEvent):
             console.print(event.delta, end="", highlight=False)
             streaming_text = True
@@ -141,7 +177,8 @@ async def run_cli(fixture_dir: Path, task: str, max_turns: int, model: str | Non
                 f"out={event.total_usage.output_tokens}, "
                 f"total={event.total_usage.total_tokens}"
             )
-            console.print(f"[dim]Events saved to: {event_log_path}[/dim]")
+            console.print(f"[dim]Events saved to:  {event_log_path}[/dim]")
+            console.print(f"[dim]Session saved to: {session_path}[/dim]")
 
 
 def main() -> None:
@@ -160,9 +197,30 @@ def main() -> None:
     )
     parser.add_argument("--max-turns", type=int, default=10, help="最大推理轮数")
     parser.add_argument("--model", type=str, default=None, help="覆盖 .env 中的 LLM_MODEL")
+    parser.add_argument(
+        "--resume",
+        type=Path,
+        default=None,
+        help="从已保存的 session.jsonl 恢复会话并继续追问",
+    )
+    parser.add_argument(
+        "--compact-threshold",
+        type=int,
+        default=None,
+        help="触发上下文自动压缩的估算 Token 阈值（例如 2000）",
+    )
     args = parser.parse_args()
 
-    asyncio.run(run_cli(args.fixture, args.task, args.max_turns, args.model))
+    asyncio.run(
+        run_cli(
+            args.fixture,
+            args.task,
+            args.max_turns,
+            args.model,
+            resume_session=args.resume,
+            compact_threshold=args.compact_threshold,
+        )
+    )
 
 
 if __name__ == "__main__":

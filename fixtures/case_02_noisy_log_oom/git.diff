@@ -1,0 +1,23 @@
+diff --git a/src/importer/batch_worker.py b/src/importer/batch_worker.py
+index 2b41a03..9d77e12 100644
+--- a/src/importer/batch_worker.py
++++ b/src/importer/batch_worker.py
+@@ -1,22 +1,28 @@
+ import logging
+ from collections.abc import Iterable
+ 
+ logger = logging.getLogger(__name__)
+ 
++# perf: keep raw payloads in memory to speed up duplicate SKU lookup
++_RAW_PAYLOAD_CACHE: dict[str, bytes] = {}
++
++
+ def process_batch(batch_id: str, records: Iterable[tuple[str, bytes]]) -> int:
+     processed = 0
+     for sku, raw_blob in records:
+-        _validate_and_persist(sku, raw_blob)
++        _RAW_PAYLOAD_CACHE[f"{batch_id}:{sku}"] = raw_blob
++        _validate_and_persist(sku, raw_blob)
+         processed += 1
++    logger.info("Batch %s finished; cache_entries=%d", batch_id, len(_RAW_PAYLOAD_CACHE))
+     return processed

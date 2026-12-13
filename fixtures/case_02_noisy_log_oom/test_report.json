@@ -1,0 +1,13 @@
+{
+  "run_id": "ci-20261213-002",
+  "commit": "f9e8d7c",
+  "status": "failed",
+  "summary": { "passed": 118, "failed": 1, "skipped": 2 },
+  "failures": [
+    {
+      "test": "tests/test_batch_importer.py::test_import_large_catalog_stream",
+      "error_type": "SubprocessExitError",
+      "message": "Worker subprocess terminated unexpectedly with exit code 137 (SIGKILL)"
+    }
+  ]
+}
