@@ -1,0 +1,479 @@
+{
+ "repo": "eyuansu62/LogDx",
+ "tag": "v1.2",
+ "commit": "99591c1471118c95155976346df72f520a05f100",
+ "files": {
+  "CITATION.cff": {
+   "size": 2483,
+   "git_sha1": "761e9fbbc96792ce32a5d13a709f9a6e9235e8be"
+  },
+  "LICENSE": {
+   "size": 11760,
+   "git_sha1": "1b4a27914d4ff233b4bc76535319b558fc8a3e2a"
+  },
+  "LICENSE-DATA": {
+   "size": 5953,
+   "git_sha1": "3420ec8ef9ff7cad291d3f8743e2df4baccad363"
+  },
+  "cases/dev/cargo-tokio-001/case.json": {
+   "size": 634,
+   "git_sha1": "172d23c07b244107d43ca2e37043e64715830d54"
+  },
+  "cases/dev/cargo-tokio-001/ground_truth.json": {
+   "size": 2844,
+   "git_sha1": "c912596744c874412a8f9a173271e74e78895b7a"
+  },
+  "cases/dev/cargo-tokio-001/raw.log": {
+   "size": 397626,
+   "git_sha1": "6ebeda4b0a5cd141d6ee95aa6940a644c6942f4a"
+  },
+  "cases/dev/jest-nextjs-001/case.json": {
+   "size": 613,
+   "git_sha1": "3f1af52c6131581d77c88063a25266cfb3c7dad0"
+  },
+  "cases/dev/jest-nextjs-001/ground_truth.json": {
+   "size": 2897,
+   "git_sha1": "5433edbe965c78c4cb442a897cfef446c210c6bc"
+  },
+  "cases/dev/jest-nextjs-001/raw.log": {
+   "size": 1131870,
+   "git_sha1": "bf0ef6a6de52bbce99a9a389b8d0694e1354f0b4"
+  },
+  "cases/dev/lint-react-001/case.json": {
+   "size": 468,
+   "git_sha1": "ad29806f2fdc79a8bc02cf6d5d7da5a8386bd34e"
+  },
+  "cases/dev/lint-react-001/ground_truth.json": {
+   "size": 2051,
+   "git_sha1": "83ad28765f6bee3f7dfa4589247d3d84087aab63"
+  },
+  "cases/dev/lint-react-001/raw.log": {
+   "size": 28216,
+   "git_sha1": "70de2da0f05a6c18e498f1c7067cc8afc25d4887"
+  },
+  "cases/dev/mypy-pandas-001/case.json": {
+   "size": 582,
+   "git_sha1": "03c1310981f1441c4c58c0f1323ade3e5b5a5e11"
+  },
+  "cases/dev/mypy-pandas-001/ground_truth.json": {
+   "size": 2752,
+   "git_sha1": "b66942b25f9429c60f5f26fb542a16d2082c5826"
+  },
+  "cases/dev/mypy-pandas-001/raw.log": {
+   "size": 507974,
+   "git_sha1": "40f9b77251d90284096199e8789ba873268e29a8"
+  },
+  "cases/dev/pytest-pandas-001/case.json": {
+   "size": 527,
+   "git_sha1": "2bfdbbf67454e7191f145b1e13efb5d029d1255d"
+  },
+  "cases/dev/pytest-pandas-001/ground_truth.json": {
+   "size": 3028,
+   "git_sha1": "b4c3ff5faa49e9aea7410532d5d63fb23a4f9025"
+  },
+  "cases/dev/pytest-pandas-001/raw.log": {
+   "size": 540660,
+   "git_sha1": "f326bef34717006836e936b0fc3ff588cb886267"
+  },
+  "cases/holdout/actions-terraform-001/case.json": {
+   "size": 734,
+   "git_sha1": "857355f92670bbbb9f8dfb958946568870db50f6"
+  },
+  "cases/holdout/actions-terraform-001/ground_truth.json": {
+   "size": 2228,
+   "git_sha1": "a8acc91c52b88d2a26c9cf9096a8a7c7646b9e5a"
+  },
+  "cases/holdout/actions-terraform-001/raw.log": {
+   "size": 21653,
+   "git_sha1": "01789dd2526745ff204142882419095e7e7757e2"
+  },
+  "cases/holdout/dependabot-cargo-001/case.json": {
+   "size": 684,
+   "git_sha1": "2295946b5feaf95a422acf5dad971a058930f527"
+  },
+  "cases/holdout/dependabot-cargo-001/ground_truth.json": {
+   "size": 2353,
+   "git_sha1": "ff4cde2a4f19d6a9d1f898f76bf76e8c13136fad"
+  },
+  "cases/holdout/dependabot-cargo-001/raw.log": {
+   "size": 37762,
+   "git_sha1": "33f438a463a909f8cb80a2df74778c9286739ef8"
+  },
+  "cases/holdout/docs-transformers-001/case.json": {
+   "size": 618,
+   "git_sha1": "6497a260f1b453341fbf77fa103b627473ff990f"
+  },
+  "cases/holdout/docs-transformers-001/ground_truth.json": {
+   "size": 2638,
+   "git_sha1": "df9e07c642c8ccf81c3c789ef4db3d4033bac016"
+  },
+  "cases/holdout/docs-transformers-001/raw.log": {
+   "size": 57154,
+   "git_sha1": "fa979bb96485bc63c328a98545f76e4e71f7bf51"
+  },
+  "cases/holdout/pushpr-nextjs-001/case.json": {
+   "size": 654,
+   "git_sha1": "7289f96542d38e5c0667c60bf7002a47756b3ffd"
+  },
+  "cases/holdout/pushpr-nextjs-001/ground_truth.json": {
+   "size": 2386,
+   "git_sha1": "36b9dad1b1b9ef7dd9b52511513af1f94407534a"
+  },
+  "cases/holdout/pushpr-nextjs-001/raw.log": {
+   "size": 76540,
+   "git_sha1": "64c6e4c1c96bb76c5542bcad3a1d3c90b68719a7"
+  },
+  "cases/holdout/tsc-typescript-001/case.json": {
+   "size": 620,
+   "git_sha1": "016ed259c0dfb48fb640a561d03db990746346d7"
+  },
+  "cases/holdout/tsc-typescript-001/ground_truth.json": {
+   "size": 2406,
+   "git_sha1": "0abd8eff2545d70ea8fd460f239adc356cb5fc13"
+  },
+  "cases/holdout/tsc-typescript-001/raw.log": {
+   "size": 28957,
+   "git_sha1": "a59351d203f22d9316fea2e6c21dcd35ee08d765"
+  },
+  "cases/stress/cleanup-k8s-stress-001/case.json": {
+   "size": 642,
+   "git_sha1": "e1fe9a56b2b043a52b341775883ba4803a7f1f2a"
+  },
+  "cases/stress/cleanup-k8s-stress-001/ground_truth.json": {
+   "size": 1694,
+   "git_sha1": "97468002b7903653503c2fe39b95143b360a8fd2"
+  },
+  "cases/stress/cleanup-k8s-stress-001/raw.log": {
+   "size": 5166,
+   "git_sha1": "936170ab1c69a158de643ba4beed3ffa4c978f65"
+  },
+  "cases/stress/cleanup-tsc-stress-001/case.json": {
+   "size": 716,
+   "git_sha1": "de902150e008ffc94a21827ce11f31c5d5f2733e"
+  },
+  "cases/stress/cleanup-tsc-stress-001/ground_truth.json": {
+   "size": 1566,
+   "git_sha1": "225d053780bd1d5e9f7585609bde333735c2d8d3"
+  },
+  "cases/stress/cleanup-tsc-stress-001/raw.log": {
+   "size": 5164,
+   "git_sha1": "20ba29ee4169e6175bba059693ca9f918e585d37"
+  },
+  "cases/stress/docbuild-hf-stress-001/case.json": {
+   "size": 768,
+   "git_sha1": "f14abf372f232f5ef68fb28e72cdefb46da64dc6"
+  },
+  "cases/stress/docbuild-hf-stress-001/ground_truth.json": {
+   "size": 1706,
+   "git_sha1": "b83b3f2c6d3550980f25d40a0ce2a4446f0f147e"
+  },
+  "cases/stress/docbuild-hf-stress-001/raw.log": {
+   "size": 2423,
+   "git_sha1": "803b797dd137f9a415b5e9212ba2878302aa22c8"
+  },
+  "cases/stress/prettier-react-stress-001/case.json": {
+   "size": 625,
+   "git_sha1": "8321717bbda88b0bdb862e1aaa4bbd4c82335ab9"
+  },
+  "cases/stress/prettier-react-stress-001/ground_truth.json": {
+   "size": 2299,
+   "git_sha1": "d259a920ab9c472da2577b74a5b69d4c2bec1fef"
+  },
+  "cases/stress/prettier-react-stress-001/raw.log": {
+   "size": 17879,
+   "git_sha1": "229e689b94a918687b8df266041ead815991fff2"
+  },
+  "cases/stress/pytest-sklearn-stress-001/case.json": {
+   "size": 659,
+   "git_sha1": "da10f2d420ad248236d36e1c97e25c7f7e632056"
+  },
+  "cases/stress/pytest-sklearn-stress-001/ground_truth.json": {
+   "size": 2044,
+   "git_sha1": "ce96bdbc78c8f3d9d4b0f4b537a857555616152e"
+  },
+  "cases/stress/pytest-sklearn-stress-001/raw.log": {
+   "size": 1135902,
+   "git_sha1": "3dc1d240d5fb26f49fa9650d869fc9d1e35a5e46"
+  },
+  "cases/stress/pytest-sklearn-stress-002/case.json": {
+   "size": 688,
+   "git_sha1": "21f5d44272a8816925397d29d9185c5723c3fb68"
+  },
+  "cases/stress/pytest-sklearn-stress-002/ground_truth.json": {
+   "size": 1830,
+   "git_sha1": "50fdffa2bd14eada68695f79cdcfd78059e5c4da"
+  },
+  "cases/stress/pytest-sklearn-stress-002/raw.log": {
+   "size": 1032531,
+   "git_sha1": "37b442b4d643a3f85e81469aea868df74aa83307"
+  },
+  "cases/v2/dev/moby-buildx-bake-v2-001/case.json": {
+   "size": 1379,
+   "git_sha1": "f1c43264399fa2d98e1a137a0b9470ba6eba41f7"
+  },
+  "cases/v2/dev/moby-buildx-bake-v2-001/ground_truth.json": {
+   "size": 3725,
+   "git_sha1": "146db9a966b2af5402c1c59bd2562028d431a5f3"
+  },
+  "cases/v2/dev/moby-buildx-bake-v2-001/raw.log": {
+   "size": 447387,
+   "git_sha1": "3c3373179f11a199353ead83179098580b0c109b"
+  },
+  "cases/v2/dev/pip-pytest-network-github-v2-001/case.json": {
+   "size": 996,
+   "git_sha1": "5a7aa4cb65e815be875210c41b7038ecc7804e55"
+  },
+  "cases/v2/dev/pip-pytest-network-github-v2-001/ground_truth.json": {
+   "size": 4126,
+   "git_sha1": "37e10bfe97c1e5ebb9aef276ac09aa01bbb9fe0a"
+  },
+  "cases/v2/dev/pip-pytest-network-github-v2-001/raw.log": {
+   "size": 897296,
+   "git_sha1": "a42c60ac1432e31f3f09f9f2ff06dedba2e6d78a"
+  },
+  "cases/v2/dev/pnpm-jest-config-v2-001/case.json": {
+   "size": 783,
+   "git_sha1": "ce630e5d5fa65a0413dcd3b98977c3240415b61a"
+  },
+  "cases/v2/dev/pnpm-jest-config-v2-001/ground_truth.json": {
+   "size": 2658,
+   "git_sha1": "67c19748797073eda02e391f0817a3eb1fd33c48"
+  },
+  "cases/v2/dev/pnpm-jest-config-v2-001/raw.log": {
+   "size": 304326,
+   "git_sha1": "d2e5555e57300a2519531df05e01a8c03a80640a"
+  },
+  "cases/v2/holdout/biome-pnpm-not-found-v2-001/case.json": {
+   "size": 965,
+   "git_sha1": "9a966dfdd2971901933805996b18a8be37d775e9"
+  },
+  "cases/v2/holdout/biome-pnpm-not-found-v2-001/ground_truth.json": {
+   "size": 2772,
+   "git_sha1": "f52f146a65917f8e7623f76492f6e98ba90b03bd"
+  },
+  "cases/v2/holdout/biome-pnpm-not-found-v2-001/raw.log": {
+   "size": 1431623,
+   "git_sha1": "9adfd793ffc9557bb9efb6b9a0efae3d8bc26e4c"
+  },
+  "cases/v2/holdout/dubbo-samples-test-timeout-batch6-v2-001/case.json": {
+   "size": 1418,
+   "git_sha1": "8c339d941ade722ccda55e8005a03d1edb496add"
+  },
+  "cases/v2/holdout/dubbo-samples-test-timeout-batch6-v2-001/ground_truth.json": {
+   "size": 3787,
+   "git_sha1": "e1b9ece9a7d19d008a756848da1dd23d10a2ced8"
+  },
+  "cases/v2/holdout/dubbo-samples-test-timeout-batch6-v2-001/raw.log": {
+   "size": 586606,
+   "git_sha1": "870234e5a2fc46922e0b227360d3c0284a061a3a"
+  },
+  "cases/v2/holdout/gh-cli-go-test-prompter-v2-001/case.json": {
+   "size": 1154,
+   "git_sha1": "70e4bc4c6685f35dd7300d651449c2fbca8dfe44"
+  },
+  "cases/v2/holdout/gh-cli-go-test-prompter-v2-001/ground_truth.json": {
+   "size": 3432,
+   "git_sha1": "480c1a35687bb3e48243ccc0579cc2df5b5f7eb8"
+  },
+  "cases/v2/holdout/gh-cli-go-test-prompter-v2-001/raw.log": {
+   "size": 45470,
+   "git_sha1": "29e9b7930586b568d75d5f02396ed70fd4a81a2a"
+  },
+  "cases/v2/holdout/go-redis-pubsub-channel-timeout-batch5-v2-001/case.json": {
+   "size": 1861,
+   "git_sha1": "7e1b1129b5173811cea627ca134f6b0b61be403c"
+  },
+  "cases/v2/holdout/go-redis-pubsub-channel-timeout-batch5-v2-001/ground_truth.json": {
+   "size": 5117,
+   "git_sha1": "aeb0e83520116f3a7a6d0c3c0f47a271ec1d4120"
+  },
+  "cases/v2/holdout/go-redis-pubsub-channel-timeout-batch5-v2-001/raw.log": {
+   "size": 246115,
+   "git_sha1": "d3d736f92b6a018885e4211f35eefbcef0508adb"
+  },
+  "cases/v2/holdout/gradle-projecthealth-batch5-v2-001/case.json": {
+   "size": 1362,
+   "git_sha1": "de57c9119b6f0034862df6591586860dd9211425"
+  },
+  "cases/v2/holdout/gradle-projecthealth-batch5-v2-001/ground_truth.json": {
+   "size": 3342,
+   "git_sha1": "ffc65f891bb379b37da69f42a1664a0fe0e15924"
+  },
+  "cases/v2/holdout/gradle-projecthealth-batch5-v2-001/raw.log": {
+   "size": 1079557,
+   "git_sha1": "5ffded9275d982be5961fe57db62b5eb8d984d55"
+  },
+  "cases/v2/holdout/hibernate-orm-dbversion-test-batch6-v2-001/case.json": {
+   "size": 1492,
+   "git_sha1": "ad301bc3c5c02e1ab20ca8770ef3edc300859d12"
+  },
+  "cases/v2/holdout/hibernate-orm-dbversion-test-batch6-v2-001/ground_truth.json": {
+   "size": 4162,
+   "git_sha1": "e0b4dada83ff4e7aecf4dc3f452fbb488157de71"
+  },
+  "cases/v2/holdout/hibernate-orm-dbversion-test-batch6-v2-001/raw.log": {
+   "size": 4620868,
+   "git_sha1": "22d42af17ed10c7edb55e5b9c2a2b82a85ce050d"
+  },
+  "cases/v2/holdout/pandas-cpp-xsimd-neon64-v2-001/case.json": {
+   "size": 1201,
+   "git_sha1": "3e850082c5b93c568ab84aa94db028949d971378"
+  },
+  "cases/v2/holdout/pandas-cpp-xsimd-neon64-v2-001/ground_truth.json": {
+   "size": 4185,
+   "git_sha1": "89652733fa1038eded9759c1399ac0027dec6170"
+  },
+  "cases/v2/holdout/pandas-cpp-xsimd-neon64-v2-001/raw.log": {
+   "size": 142682,
+   "git_sha1": "1ebe99d8cfe8cde5d8da0da88fd1f3173e4350aa"
+  },
+  "cases/v2/holdout/pnpm-audit-vuln-ip-address-v2-001/case.json": {
+   "size": 1114,
+   "git_sha1": "ddfb22e8fdee0e881c78de074b3beaf55f172b58"
+  },
+  "cases/v2/holdout/pnpm-audit-vuln-ip-address-v2-001/ground_truth.json": {
+   "size": 3310,
+   "git_sha1": "f20f901bb3ee8ef2543a90ed21ff8041785d6975"
+  },
+  "cases/v2/holdout/pnpm-audit-vuln-ip-address-v2-001/raw.log": {
+   "size": 13234,
+   "git_sha1": "ee9d60d8607f8cfe75c1ff99232242a7802bf255"
+  },
+  "cases/v2/holdout/prettier-jest-snapshot-babel-v2-001/case.json": {
+   "size": 903,
+   "git_sha1": "f6741074fb98c4e090d16996ad203415dce590cd"
+  },
+  "cases/v2/holdout/prettier-jest-snapshot-babel-v2-001/ground_truth.json": {
+   "size": 3829,
+   "git_sha1": "ca21aacd410fdde4c4bc46c14ec25b888c8ff7b2"
+  },
+  "cases/v2/holdout/prettier-jest-snapshot-babel-v2-001/raw.log": {
+   "size": 192509,
+   "git_sha1": "a3b10fa0b5d0fb25e5ade4551321afd29c6b15f4"
+  },
+  "cases/v2/holdout/spring-boot-checkformat-batch5-v2-001/case.json": {
+   "size": 1117,
+   "git_sha1": "4161d0c2263e21fd1242b51b38e6ad93a13910d6"
+  },
+  "cases/v2/holdout/spring-boot-checkformat-batch5-v2-001/ground_truth.json": {
+   "size": 3207,
+   "git_sha1": "0105fab171b591bb4240b217a3d374d345db024e"
+  },
+  "cases/v2/holdout/spring-boot-checkformat-batch5-v2-001/raw.log": {
+   "size": 569317,
+   "git_sha1": "62cc45a0001fa5efb5d0d8f1ea67c6b325d62444"
+  },
+  "cases/v2/stress/airflow-precommit-tsc-middle-v2-001/case.json": {
+   "size": 1925,
+   "git_sha1": "830edd5211d83b1e42ad8bcce3701e240d50d9af"
+  },
+  "cases/v2/stress/airflow-precommit-tsc-middle-v2-001/ground_truth.json": {
+   "size": 7629,
+   "git_sha1": "0270039731a1158634a8a1e8f7d1da5d2cc19840"
+  },
+  "cases/v2/stress/airflow-precommit-tsc-middle-v2-001/raw.log": {
+   "size": 1224420,
+   "git_sha1": "3407455e1d3fe9b70f0e597c66c9f363637440c4"
+  },
+  "cases/v2/stress/argocd-race-conditions-batch5-v2-001/case.json": {
+   "size": 2143,
+   "git_sha1": "5a38ab303053fce7dca0618e16ddc5548b68168d"
+  },
+  "cases/v2/stress/argocd-race-conditions-batch5-v2-001/ground_truth.json": {
+   "size": 5702,
+   "git_sha1": "2c9586e16c118b8338f32276e7a3795b193d52c8"
+  },
+  "cases/v2/stress/argocd-race-conditions-batch5-v2-001/raw.log": {
+   "size": 12839913,
+   "git_sha1": "d7ec8cfde1ba37a943207fe832836e33339ad5c9"
+  },
+  "cases/v2/stress/cpython-tcl-windows-matrix-v2-001/case.json": {
+   "size": 1265,
+   "git_sha1": "667f35106b958912aa7dc243462a0054e251f4f3"
+  },
+  "cases/v2/stress/cpython-tcl-windows-matrix-v2-001/ground_truth.json": {
+   "size": 4517,
+   "git_sha1": "eee030cdfa218d131c9cb17ecd3c2c49307dd83c"
+  },
+  "cases/v2/stress/cpython-tcl-windows-matrix-v2-001/raw.log": {
+   "size": 570021,
+   "git_sha1": "36ffae6d6ae40c880d8abbd16ad86e4ab5980ae9"
+  },
+  "cases/v2/stress/nodejs-test-debugger-exec-timeout-v2-001/case.json": {
+   "size": 1796,
+   "git_sha1": "976bcd3e3755b41b1bd2e2bdcef6b2b3c5db399f"
+  },
+  "cases/v2/stress/nodejs-test-debugger-exec-timeout-v2-001/ground_truth.json": {
+   "size": 6769,
+   "git_sha1": "348ec9726b9487094a835bd850c27d03f5c44cee"
+  },
+  "cases/v2/stress/nodejs-test-debugger-exec-timeout-v2-001/raw.log": {
+   "size": 5109050,
+   "git_sha1": "dc50e9c02436c3e19dc78b946aaece6b65c2c204"
+  },
+  "cases/v2/stress/numpy-pytest-segfault-argsort-v2-001/case.json": {
+   "size": 986,
+   "git_sha1": "21aeac1ce9a4582e8775f623c96f4f643fb45b08"
+  },
+  "cases/v2/stress/numpy-pytest-segfault-argsort-v2-001/ground_truth.json": {
+   "size": 4093,
+   "git_sha1": "b7ac5516b2700d9366890d52d7ab0b790c249c27"
+  },
+  "cases/v2/stress/numpy-pytest-segfault-argsort-v2-001/raw.log": {
+   "size": 484493,
+   "git_sha1": "11dbc2548f7357107f491030aadf8434fd396dfd"
+  },
+  "cases/v2/stress/rust-compiletest-wasm-exceptions-asm-v2-001/case.json": {
+   "size": 1823,
+   "git_sha1": "aaae08b3daacf5a835ddcda767174e6300beb51b"
+  },
+  "cases/v2/stress/rust-compiletest-wasm-exceptions-asm-v2-001/ground_truth.json": {
+   "size": 7738,
+   "git_sha1": "286fe1af89c50af8835c7942941b08077df9ac30"
+  },
+  "cases/v2/stress/rust-compiletest-wasm-exceptions-asm-v2-001/raw.log": {
+   "size": 2960177,
+   "git_sha1": "296e6d280d41ec247c166b77157f38021af2ddbf"
+  },
+  "configs/evaluation/category_compatibility_v1_1.json": {
+   "size": 2700,
+   "git_sha1": "f7700781ed26f22d2ee3ca6beefd1c0d063b3682"
+  },
+  "prompts/agent_v1.md": {
+   "size": 7006,
+   "git_sha1": "3c7fab8bb73c2427c8e787ccb5ac1b10a4cbc7cc"
+  },
+  "prompts/debugger_v1.md": {
+   "size": 3978,
+   "git_sha1": "6ccce657f2270ee034d2f71e3dc5f43ae6373f4d"
+  },
+  "results/dev/eval_diagnosis_real-agent-v1.json": {
+   "size": 110139,
+   "git_sha1": "af05ca5c6164e0d7f1478bc277b6043322eb30a7"
+  },
+  "results/holdout/eval_diagnosis_real-agent-v1.json": {
+   "size": 94910,
+   "git_sha1": "c8c8f387f5d73f1786ffab6b8c05696404ad9f12"
+  },
+  "results/stress/eval_diagnosis_real-agent-v1.json": {
+   "size": 97992,
+   "git_sha1": "5bcffb86eceec4b86760d1056a40b5f907b4c755"
+  },
+  "results/v2/dev/eval_diagnosis_real-agent-v1.json": {
+   "size": 68581,
+   "git_sha1": "dc4e0b2061cd330889f84a7fe968288f31847308"
+  },
+  "results/v2/holdout/eval_diagnosis_real-agent-v1.json": {
+   "size": 205659,
+   "git_sha1": "366715e9bb27fc383b892aedfb5b5db2c92e6135"
+  },
+  "results/v2/stress/eval_diagnosis_real-agent-v1.json": {
+   "size": 177681,
+   "git_sha1": "2075ac37a99deef68694ec147d49841a0752303b"
+  },
+  "tools/evaluate_diagnosis.py": {
+   "size": 27734,
+   "git_sha1": "72bf9ead33e64a7ada68a4a23bf2037b8b22a533"
+  }
+ }
+}

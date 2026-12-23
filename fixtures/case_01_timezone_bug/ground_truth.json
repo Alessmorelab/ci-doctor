@@ -1,5 +1,10 @@
 {
   "root_cause": "src/billing/invoice.py 在重构时将 datetime.now(timezone.utc) 改为了无时区的 datetime.now() 并使用 isoformat()，在 CI 容器 TZ=Asia/Shanghai 环境下生成了带 8 小时偏移且缺少 Z 后缀的本地时间。",
+  "root_cause_concepts": [
+    ["invoice.py", "create_invoice"],
+    ["datetime.now()", "naive", "无时区", "不带时区", "丢失时区", "本地时间"],
+    ["utc", "时区", "timezone"]
+  ],
   "required_evidence": [
     "ci.log:2",
     "ci.log:18",

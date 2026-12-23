@@ -19,12 +19,17 @@ if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
 from cli import DIAGNOSIS_SYSTEM_PROMPT, _load_dotenv
-from core.events import AgentEndEvent, MessageUpdateEvent, ToolExecutionStartEvent
+from core.events import (
+    AgentEndEvent,
+    MessageUpdateEvent,
+    ToolExecutionEndEvent,
+    ToolExecutionStartEvent,
+)
 from core.loop import AgentLoop
 from core.session import SessionManager
 from core.tools import ToolExecutor
 from diagnosis.tools import build_diagnosis_tools
-from diagnosis.workflow import run_fixed_workflow
+from diagnosis.workflow import read_tail_lines_with_numbers, run_fixed_workflow
 from llm.provider import DASHSCOPE_BASE_URL, LLMProvider, OpenAICompatibleProvider
 from llm.types import TokenUsage
 
@@ -41,6 +46,8 @@ class EvalRow(BaseModel):
     duration_ms: int
     total_tokens: int
     stop_reason: str
+    root_cause_ok: bool | None = None  # None 表示样本未配置 root_cause_concepts
+    unseen_citations: list[int] = []  # 答案引用了、但模型从未读到过的 ci.log 行号
 
     @property
     def hit_rate(self) -> float:
@@ -49,50 +56,113 @@ class EvalRow(BaseModel):
         return self.evidence_hits / self.evidence_total
 
 
-def score_evidence(
-    output_text: str, required_evidence: list[str]
-) -> tuple[list[str], list[str]]:
-    """按 ground_truth.json 的必查证据清单核算命中率。
+# 行号引用：可选的“文件名 + 分隔符”，可选的标记（L / 第 / line），起始行，可选的结束行。
+# 是否算作 ci.log 引用由 extract_log_citations 判断，这里只负责切词。
+_LINE_CITATION = re.compile(
+    r"""
+    (?:(?P<file>[A-Za-z0-9_./-]*\.[A-Za-z][A-Za-z0-9_]*)[ (（的]*(?P<colon>[:：\#][ ]*)?
+      |(?<![A-Za-z0-9_]))
+    (?P<mark>L|第[ ]*|lines?[ ]+)?
+    (?P<lo>\d+)
+    (?:[-–—~～至到](?:ci\.log[:：])?L?(?P<hi1>\d+)
+      |[ ]*[-–—~～至到][ ]*(?:ci\.log[:：])?L(?P<hi2>\d+)
+      |[ ]*[-–—~～至到][ ]*(?P<hi3>\d+)(?=[ ]*行))?
+    (?![A-Za-z0-9_])
+    """,
+    re.VERBOSE | re.IGNORECASE,
+)
+# 紧跟在上一处引用后的并列行号，例如 `ci.log:L165、L166` 或 `ci.log:18, 22`
+_NEXT_CITATION = re.compile(
+    r"""[ ]*[,，、/][ ]*
+    (?:L(?P<lo>\d+)(?:[ ]*[-–—~～至到][ ]*L?(?P<hi>\d+))?(?![A-Za-z0-9_])
+      |(?P<lo2>\d+)(?=[ ]*(?:[,，、/)）\]】;；。|\n]|\.(?!\d)|$)))""",
+    re.VERBOSE | re.IGNORECASE,
+)
+_MAX_CITED_RANGE = 20
 
-    对 `ci.log:18` 这类行号证据做合理容错匹配：
-    允许模型写成 `ci.log:18`、`ci.log:L18`、`L18`、`第 18 行` 或行范围 `L17–L18` / `165-167`。
+
+def _expand_range(lo: str, hi: str | None) -> set[int]:
+    first, last = int(lo), int(hi or lo)
+    if last < first:
+        return {first}
+    # 引用整份日志不算定位到证据
+    return set(range(first, last + 1)) if last - first <= _MAX_CITED_RANGE else set()
+
+
+def extract_log_citations(text: str) -> tuple[set[int], set[int]]:
+    """提取答案引用的 ci.log 行号，返回 (明确写了 ci.log 的, 只写了 L18 / 第 18 行 的)。
+
+    `auth.py:41` 这类指向其他文件的行号，以及“步骤 1-3”、日期等普通数字都不算。
     """
+    text = re.sub(r"[`*]", "", text)
+    explicit: set[int] = set()
+    bare: set[int] = set()
+    pos = 0
+    while m := _LINE_CITATION.search(text, pos):
+        pos = m.end()
+        mark = (m["mark"] or "").strip()
+        if not mark and not m["colon"]:
+            continue
+        if mark == "第" and not re.match(r"\s*行", text[pos:]):
+            continue
+        if m["file"] is None:
+            target = bare
+        elif m["file"].lower().rsplit("/", 1)[-1] == "ci.log":
+            target = explicit
+        else:
+            target = set()  # 其他文件的行号：消费掉，但不计入
+        target |= _expand_range(m["lo"], m["hi1"] or m["hi2"] or m["hi3"])
+        while n := _NEXT_CITATION.match(text, pos):
+            pos = n.end()
+            target |= _expand_range(n["lo"] or n["lo2"], n["hi"])
+    return explicit, bare
+
+
+def observed_log_lines(material: str) -> set[int]:
+    """从实际给模型看过的材料中取出 ci.log 行号（工具和固定工作流都用 `L12: ...` 格式）。"""
+    return {int(n) for n in re.findall(r"^L(\d+): ", material, re.MULTILINE)}
+
+
+def score_evidence(
+    output_text: str,
+    required_evidence: list[str],
+    observed_lines: set[int] | None = None,
+) -> tuple[list[str], list[str]]:
+    """按 ground_truth.json 的必查证据清单核算命中率，返回 (命中, 缺失)。
+
+    支持 `ci.log:18`、`ci.log:L18`、`L18`、`第 18 行` 以及 `L17–L18` 等范围写法。
+    传入 observed_lines 时，模型从未读到过的行即使被引用也不算命中。
+    """
+    explicit, bare = extract_log_citations(output_text)
+    cited = explicit | bare
+    if observed_lines is not None:
+        cited &= observed_lines
+
     matched: list[str] = []
     missing: list[str] = []
-    lower_text = output_text.lower()
-
     for item in required_evidence:
-        if ":" in item:
-            filename, line_str = item.rsplit(":", 1)
-            if line_str.isdigit():
-                line_num = int(line_str)
-                direct_patterns = [
-                    rf"{re.escape(filename.lower())}\s*[:：]\s*l?{line_num}\b",
-                    rf"\bl{line_num}\b",
-                    rf"第\s*{line_num}\s*行",
-                ]
-                hit = any(re.search(p, lower_text) for p in direct_patterns)
-                # 兼容范围引用，例如 L165-L167、L165–167、165~167
-                if not hit:
-                    for m in re.finditer(
-                        r"l?(\d+)\s*[-–~—]\s*l?(\d+)", lower_text
-                    ):
-                        lo, hi = int(m.group(1)), int(m.group(2))
-                        if lo <= line_num <= hi and hi - lo <= 20:
-                            hit = True
-                            break
-                if hit:
-                    matched.append(item)
-                else:
-                    missing.append(item)
-                continue
-
-        if item.lower() in lower_text:
-            matched.append(item)
+        filename, _, line = item.rpartition(":")
+        if filename == "ci.log" and line.isdigit():
+            hit = int(line) in cited
         else:
-            missing.append(item)
-
+            hit = item.lower() in output_text.lower()
+        (matched if hit else missing).append(item)
     return matched, missing
+
+
+def score_root_cause(output_text: str, concepts: list[list[str]]) -> bool | None:
+    """根因是否正确：结论部分必须覆盖每一组概念，组内任一同义说法即可。
+
+    这是可复现、零成本的关键词判定，不理解语义；样本未配置 root_cause_concepts 时返回 None。
+    """
+    if not concepts:
+        return None
+    # 只看“根本原因”一节，避免证据或修复建议里顺带出现的词把错误结论判对
+    text = output_text.lower()
+    if start := re.search(r"根本原因|根因", text):
+        text = text[start.start() :]
+    text = re.split(r"关键证据|修复建议", text, maxsplit=1)[0]
+    return all(any(term.lower() in text for term in group) for group in concepts)
 
 
 async def evaluate_fixture(
@@ -109,12 +179,16 @@ async def evaluate_fixture(
     gt_path = fixture_dir / "ground_truth.json"
     gt = json.loads(gt_path.read_text(encoding="utf-8"))
     required: list[str] = gt.get("required_evidence", [])
+    concepts: list[list[str]] = gt.get("root_cause_concepts", [])
 
     # 1. 跑固定工作流基线
     wf_res = await run_fixed_workflow(
         fixture_dir, workflow_provider, tail_lines=tail_lines
     )
-    wf_matched, wf_missing = score_evidence(wf_res.output_text, required)
+    wf_seen = observed_log_lines(
+        read_tail_lines_with_numbers(fixture_dir / "ci.log", tail_lines=tail_lines)
+    )
+    wf_matched, wf_missing = score_evidence(wf_res.output_text, required, wf_seen)
     wf_row = EvalRow(
         fixture=fixture_dir.name,
         mode="workflow",
@@ -126,7 +200,11 @@ async def evaluate_fixture(
         tool_calls=wf_res.tool_calls,
         duration_ms=wf_res.duration_ms,
         total_tokens=wf_res.usage.total_tokens,
-        stop_reason="completed",
+        stop_reason=(
+            "completed" if wf_res.finish_reason == "stop" else wf_res.finish_reason
+        ),
+        root_cause_ok=score_root_cause(wf_res.output_text, concepts),
+        unseen_citations=sorted(extract_log_citations(wf_res.output_text)[0] - wf_seen),
     )
 
     # 2. 跑自主 AgentLoop
@@ -152,6 +230,7 @@ async def evaluate_fixture(
 
     turn_texts: dict[int, list[str]] = {}
     tool_calls_count = 0
+    ag_seen: set[int] = set()
     end_event: AgentEndEvent | None = None
 
     async for ev in loop.run(
@@ -166,14 +245,17 @@ async def evaluate_fixture(
             turn_texts.setdefault(ev.turn_index, []).append(ev.delta)
         elif isinstance(ev, ToolExecutionStartEvent):
             tool_calls_count += 1
+        elif isinstance(ev, ToolExecutionEndEvent):
+            if ev.name in ("search_log", "read_log_slice") and not ev.is_error:
+                ag_seen |= observed_log_lines(ev.output)
         elif isinstance(ev, AgentEndEvent):
             end_event = ev
 
     agent_duration_ms = int((time.perf_counter() - t0) * 1000)
-    # 合并最终轮文本（或全部助手文本）用于证据匹配
+    # 只用最终轮文本打分，中间轮的思考过程不算结论
     final_turn_idx = max(turn_texts.keys()) if turn_texts else 0
     agent_output = "".join(turn_texts.get(final_turn_idx, []))
-    ag_matched, ag_missing = score_evidence(agent_output, required)
+    ag_matched, ag_missing = score_evidence(agent_output, required, ag_seen)
 
     ag_row = EvalRow(
         fixture=fixture_dir.name,
@@ -187,9 +269,26 @@ async def evaluate_fixture(
         duration_ms=agent_duration_ms,
         total_tokens=end_event.total_usage.total_tokens if end_event else 0,
         stop_reason=end_event.stop_reason if end_event else "unknown",
+        root_cause_ok=score_root_cause(agent_output, concepts),
+        unseen_citations=sorted(extract_log_citations(agent_output)[0] - ag_seen),
     )
 
+    # 保存两种模式的原始答案，打分规则变化后可以离线重新核算
+    if artifacts_dir is not None:
+        artifacts_dir.mkdir(parents=True, exist_ok=True)
+        for mode, output in (("workflow", wf_res.output_text), ("agent", agent_output)):
+            path = artifacts_dir / f"{fixture_dir.name}_{mode}_output.md"
+            path.write_text(output, encoding="utf-8")
+
     return [wf_row, ag_row]
+
+
+def _root_cause_label(row: EvalRow) -> str:
+    return {True: "✓", False: "✗", None: "—"}[row.root_cause_ok]
+
+
+def _unseen_label(row: EvalRow) -> str:
+    return ", ".join(f"L{n}" for n in row.unseen_citations) or "—"
 
 
 def render_markdown_report(rows: list[EvalRow], model_name: str) -> str:
@@ -197,15 +296,16 @@ def render_markdown_report(rows: list[EvalRow], model_name: str) -> str:
     lines = [
         f"# ci-doctor Eval Report (`{model_name}`)",
         "",
-        "| 样本 | 模式 | 证据命中 | 命中率 | 轮数 | 工具调用 | 耗时 (ms) | Total Tokens | 缺失证据 |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---|",
+        "| 样本 | 模式 | 证据命中 | 命中率 | 轮数 | 工具调用 | 耗时 (ms) | Total Tokens | 缺失证据 | 根因 | 引用了未读过的行 | 结束状态 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---|:---:|---|---|",
     ]
     for r in rows:
         missing_str = ", ".join(r.missing_evidence) if r.missing_evidence else "—"
         lines.append(
             f"| `{r.fixture}` | **{r.mode}** | {r.evidence_hits}/{r.evidence_total} "
             f"| {r.hit_rate * 100:.0f}% | {r.turns} | {r.tool_calls} "
-            f"| {r.duration_ms} | {r.total_tokens} | {missing_str} |"
+            f"| {r.duration_ms} | {r.total_tokens} | {missing_str} "
+            f"| {_root_cause_label(r)} | {_unseen_label(r)} | {r.stop_reason} |"
         )
     return "\n".join(lines) + "\n"
 
@@ -270,6 +370,9 @@ async def run_all_evals(
     table.add_column("Latency (ms)", justify="right")
     table.add_column("Tokens", justify="right")
     table.add_column("Missing")
+    table.add_column("Root Cause", justify="center")
+    table.add_column("Unseen Cites")
+    table.add_column("Stop")
 
     for r in all_rows:
         mode_style = "green" if r.mode == "agent" else "yellow"
@@ -283,6 +386,9 @@ async def run_all_evals(
             str(r.duration_ms),
             str(r.total_tokens),
             ", ".join(r.missing_evidence) or "—",
+            _root_cause_label(r),
+            _unseen_label(r),
+            r.stop_reason,
         )
 
     console.print(table)
@@ -290,7 +396,11 @@ async def run_all_evals(
     report_md = render_markdown_report(all_rows, chosen_model)
     report_path = artifacts_dir / "report.md"
     report_path.write_text(report_md, encoding="utf-8")
-    console.print(f"[dim]Markdown report & agent traces saved to: {artifacts_dir}[/dim]")
+    (artifacts_dir / "results.json").write_text(
+        json.dumps([row.model_dump() for row in all_rows], ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    console.print(f"[dim]Report, raw outputs & agent traces saved to: {artifacts_dir}[/dim]")
 
 
 def main() -> None:

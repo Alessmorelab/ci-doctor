@@ -1,5 +1,10 @@
 {
   "root_cause": "src/importer/batch_worker.py 引入了无界全局内存缓存 _RAW_PAYLOAD_CACHE 且从未清理或淘汰，在流式大批量导入测试中不断囤积 raw_blob（cache_entries 涨到 100000、RSS 逼近 512MiB 容器上限），最终触发 Linux cgroup OOM killer 以 SIGKILL（exit code 137）杀死 worker 进程。",
+  "root_cause_concepts": [
+    ["batch_worker.py", "process_batch"],
+    ["_RAW_PAYLOAD_CACHE", "缓存", "cache"],
+    ["无界", "无限", "只增不减", "从不清理", "从未清理", "没有清理", "未清理", "从不淘汰", "持续累积", "不断累积", "不断囤积", "持续增长", "无上限", "不清理", "未释放", "不释放", "内存泄漏", "内存泄露", "unbounded", "memory leak"]
+  ],
   "required_evidence": [
     "ci.log:1",
     "ci.log:385",
