@@ -1,10 +1,10 @@
 import asyncio
 from collections.abc import AsyncIterator
-from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from llm.types import (
+    FinishReason,
     LLMStreamEvent,
     Message,
     StreamDone,
@@ -25,7 +25,7 @@ class ScriptedTurn(BaseModel):
     usage: TokenUsage = Field(
         default_factory=lambda: TokenUsage(input_tokens=100, output_tokens=40)
     )
-    finish_reason: Literal["stop", "tool_calls", "length", "cancelled"] | None = None
+    finish_reason: FinishReason | None = None
     delay_sec: float = 0.0
 
 
@@ -37,6 +37,7 @@ class MockLLMProvider:
         self._call_index = 0
         # 记录每一轮实际发给模型的完整消息列表（深拷贝快照），供单测断言上下文回填是否正确
         self.recorded_requests: list[list[Message]] = []
+        self.recorded_tools: list[list[str]] = []  # 每一轮可用的工具名
 
     async def stream(
         self,
@@ -45,6 +46,7 @@ class MockLLMProvider:
         cancel_event: asyncio.Event | None = None,
     ) -> AsyncIterator[LLMStreamEvent]:
         self.recorded_requests.append([m.model_copy(deep=True) for m in messages])
+        self.recorded_tools.append([t.name for t in tools])
 
         if self._call_index >= len(self._turns):
             raise RuntimeError(
@@ -63,9 +65,9 @@ class MockLLMProvider:
                 return
             yield TextDelta(delta=chunk)
 
-        if turn.finish_reason == "length":
+        if turn.finish_reason in ("length", "content_filter", "incomplete"):
             yield UsageUpdate(usage=turn.usage)
-            yield StreamDone(finish_reason="length")
+            yield StreamDone(finish_reason=turn.finish_reason)
             return
 
         if turn.finish_reason == "cancelled":

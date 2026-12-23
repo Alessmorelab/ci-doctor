@@ -55,8 +55,12 @@ def _positive_id(value: int) -> int:
     return value
 
 
+def strip_ansi(text: str) -> str:
+    return _ANSI.sub("", text)
+
+
 def redact(text: str, token: str | None = None) -> str:
-    text = _ANSI.sub("", text)
+    text = strip_ansi(text)
     for secret in (token, os.getenv("DASHSCOPE_API_KEY"), os.getenv("LLM_API_KEY")):
         if secret:
             text = text.replace(secret, "***")

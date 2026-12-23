@@ -40,9 +40,15 @@ class UsageUpdate(BaseModel):
     type: Literal["usage_update"] = "usage_update"
     usage: TokenUsage
 
+# content_filter：输出被厂商内容审核中途截断；
+# incomplete：流结束却没有给出可识别的结束原因（连接提前断开、厂商资源不足等）
+FinishReason = Literal[
+    "stop", "tool_calls", "length", "cancelled", "content_filter", "incomplete"
+]
+
 class StreamDone(BaseModel):
     type: Literal["stream_done"] = "stream_done"
-    finish_reason: Literal["stop", "tool_calls", "length", "cancelled"] = "stop"
+    finish_reason: FinishReason = "stop"
 
 LLMStreamEvent = Annotated[
     TextDelta | ToolCallEnd | UsageUpdate | StreamDone,

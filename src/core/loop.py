@@ -29,6 +29,10 @@ from llm.types import (
     UsageUpdate,
 )
 
+FINAL_TURN_PROMPT = """已到最后一轮，工具已停用，不要再请求调用工具。
+请仅根据以上已经取得的证据，立即给出最终答案，并严格沿用之前要求的输出格式和语言。
+证据不足以确认的部分，请在答案中明确说明，不要编造。"""
+
 
 class AgentLoop:
     """通用异步 Agent 运行时内核（对标 Pi: packages/agent/src/agent-loop.ts）。
@@ -120,15 +124,20 @@ class AgentLoop:
 
                 # --- 阶段 1：从会话树当前 leaf_id 组装视图，调用 LLM 流式推理 ---
                 messages = active_session.build_context(self._system_prompt)
+                # 最后一轮停用工具并要求作答，否则已取得的证据会随 max_turns 一起作废。
+                # 提示只加进本次请求，不写入会话，避免恢复会话后误导后续追问。
+                is_final_turn = turn_index == max_turns and turn_index > 1
+                if is_final_turn:
+                    messages.append(Message(role="user", content=FINAL_TURN_PROMPT))
                 text_parts: list[str] = []
                 tool_calls: list[ToolCall] = []
                 turn_usage = TokenUsage()
                 cancelled = False
-                truncated_by_length = False
+                partial_stop_reason: str | None = None
 
                 async for chunk in self._provider.stream(
                     messages=messages,
-                    tools=self._executor.schemas,
+                    tools=[] if is_final_turn else self._executor.schemas,
                     cancel_event=cancel_event,
                 ):
                     if isinstance(chunk, TextDelta):
@@ -157,7 +166,9 @@ class AgentLoop:
                         if chunk.finish_reason == "cancelled":
                             cancelled = True
                         elif chunk.finish_reason == "length":
-                            truncated_by_length = True
+                            partial_stop_reason = "max_output_tokens"
+                        elif chunk.finish_reason in ("content_filter", "incomplete"):
+                            partial_stop_reason = chunk.finish_reason
 
                 total_usage = TokenUsage(
                     input_tokens=total_usage.input_tokens + turn_usage.input_tokens,
@@ -177,8 +188,9 @@ class AgentLoop:
                     )
                     return
 
-                # 输出因 max_tokens 被截断：不误当作 completed，也不执行半截 tool_calls
-                if truncated_by_length:
+                # 输出不完整（触及 max_tokens、被内容审核截断或流提前结束）：
+                # 不误当作 completed，也不执行半截 tool_calls
+                if partial_stop_reason is not None:
                     if text_parts:
                         active_session.append_message(
                             Message(role="assistant", content="".join(text_parts))
@@ -187,12 +199,22 @@ class AgentLoop:
                     yield _record(
                         AgentEndEvent(
                             run_id=rid,
-                            stop_reason="max_output_tokens",
+                            stop_reason=partial_stop_reason,
                             total_turns=completed_turns,
                             total_usage=total_usage,
                         )
                     )
                     return
+
+                # 工具已停用却仍请求调用：没有得到答案，按 max_turns 结束。
+                # 不保存这些 tool_calls，否则历史里会留下没有结果的调用。
+                if is_final_turn and tool_calls:
+                    if text_parts:
+                        active_session.append_message(
+                            Message(role="assistant", content="".join(text_parts))
+                        )
+                    yield _record(TurnEndEvent(run_id=rid, turn_index=turn_index, usage=turn_usage))
+                    break
 
                 # 写入本轮 Assistant 消息（必须保留 tool_calls，否则后续 tool_result 无主）
                 assistant_msg = Message(
@@ -218,6 +240,7 @@ class AgentLoop:
                             stop_reason="completed",
                             total_turns=completed_turns,
                             total_usage=total_usage,
+                            hit_turn_limit=is_final_turn,
                         )
                     )
                     return

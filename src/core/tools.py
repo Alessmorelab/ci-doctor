@@ -30,7 +30,10 @@ class BaseTool(ABC):
     async def execute(self, args: Any) -> str: ...
 
 
-def truncate_output(text: str, max_chars: int = 4000) -> str:
+DEFAULT_MAX_OUTPUT_CHARS = 4000
+
+
+def truncate_output(text: str, max_chars: int = DEFAULT_MAX_OUTPUT_CHARS) -> str:
     if len(text) <= max_chars:
         return text
     # 按比例截取头部和尾部，避免 max_chars 较小时出现负数
@@ -51,7 +54,7 @@ def truncate_output(text: str, max_chars: int = 4000) -> str:
 
 
 class ToolExecutor:
-    def __init__(self, tools: list[BaseTool], max_output_chars: int = 4000) -> None:
+    def __init__(self, tools: list[BaseTool], max_output_chars: int = DEFAULT_MAX_OUTPUT_CHARS) -> None:
         self._tools: dict[str, BaseTool] = {t.name: t for t in tools}
         self._max_output_chars = max_output_chars
 

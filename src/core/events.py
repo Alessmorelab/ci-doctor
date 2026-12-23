@@ -64,9 +64,18 @@ class TurnEndEvent(BaseAgentEvent):
 
 class AgentEndEvent(BaseAgentEvent):
     type: Literal["agent_end"] = "agent_end"
-    stop_reason: Literal["completed", "max_turns", "aborted", "max_output_tokens"]
+    stop_reason: Literal[
+        "completed",
+        "max_turns",
+        "aborted",
+        "max_output_tokens",
+        "content_filter",
+        "incomplete",
+    ]
     total_turns: int
     total_usage: TokenUsage
+    # 答案是在轮数用尽、工具已停用的最后一轮给出的，取证可能不充分
+    hit_turn_limit: bool = False
 
 
 AgentEvent = Annotated[

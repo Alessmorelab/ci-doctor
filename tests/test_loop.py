@@ -7,7 +7,8 @@ from core.events import (
     AgentEvent,
     ToolExecutionEndEvent,
 )
-from core.loop import AgentLoop
+from core.loop import FINAL_TURN_PROMPT, AgentLoop
+from core.session import SessionManager
 from core.tools import ToolExecutor
 from diagnosis.tools import build_diagnosis_tools
 from llm.mock import MockLLMProvider, ScriptedTurn
@@ -192,3 +193,61 @@ async def test_loop_steering_skips_remaining_tools_and_preserves_pairing():
     assert user_msgs[-1].content == "不用看 git diff 了，直接按测试报告给结论"
     assert isinstance(events[-1], AgentEndEvent)
     assert events[-1].stop_reason == "completed"
+
+
+def _report_call(call_id: str) -> ToolCall:
+    return ToolCall(id=call_id, name="read_test_report", arguments={})
+
+
+async def test_final_turn_disables_tools_and_keeps_the_answer():
+    """回归：轮数用尽前最后一轮停用工具并要求作答，已取得的证据不再作废"""
+    provider = MockLLMProvider(
+        [
+            ScriptedTurn(tool_calls=[_report_call("c1")]),
+            ScriptedTurn(tool_calls=[_report_call("c2")]),
+            ScriptedTurn(text_chunks=["根据已有证据：时区错误。"]),
+        ]
+    )
+    loop = AgentLoop(provider, ToolExecutor(build_diagnosis_tools(CASE_01_DIR)), SYSTEM_PROMPT)
+    session = SessionManager(path=None)
+    events = await _collect(loop, "诊断", max_turns=3, session=session)
+
+    end = events[-1]
+    assert (end.stop_reason, end.total_turns, end.hit_turn_limit) == ("completed", 3, True)
+    assert provider.recorded_tools[0] and provider.recorded_tools[1]
+    assert provider.recorded_tools[2] == []
+    assert provider.recorded_requests[2][-1].content == FINAL_TURN_PROMPT
+    assert all(m.content != FINAL_TURN_PROMPT for m in provider.recorded_requests[1])
+    # 提示不写入会话，恢复后追问不会误以为工具仍被停用
+    history = session.build_context(SYSTEM_PROMPT)
+    assert all(m.content != FINAL_TURN_PROMPT for m in history)
+    assert history[-1].content == "根据已有证据：时区错误。"
+
+
+async def test_tool_call_on_final_turn_is_not_executed_or_left_dangling():
+    """测：停用工具后模型仍请求调用时，不执行、不留下没有结果的 tool_call"""
+    provider = MockLLMProvider(
+        [
+            ScriptedTurn(tool_calls=[_report_call("c1")]),
+            ScriptedTurn(text_chunks=["再查一下"], tool_calls=[_report_call("c2")]),
+        ]
+    )
+    loop = AgentLoop(provider, ToolExecutor(build_diagnosis_tools(CASE_01_DIR)), SYSTEM_PROMPT)
+    session = SessionManager(path=None)
+    events = await _collect(loop, "诊断", max_turns=2, session=session)
+
+    assert (events[-1].stop_reason, events[-1].hit_turn_limit) == ("max_turns", False)
+    assert sum(isinstance(e, ToolExecutionEndEvent) for e in events) == 1
+    calls = [tc.id for m in session.build_context("") for tc in m.tool_calls]
+    results = [m.tool_call_id for m in session.build_context("") if m.role == "tool"]
+    assert calls == results == ["c1"]
+
+
+async def test_early_or_single_turn_answers_are_unaffected():
+    """测：提前作答、或只允许 1 轮时，不停用工具也不标记达到上限"""
+    for max_turns in (1, 5):
+        provider = MockLLMProvider([ScriptedTurn(text_chunks=["结论"])])
+        loop = AgentLoop(provider, ToolExecutor(build_diagnosis_tools(CASE_01_DIR)), SYSTEM_PROMPT)
+        events = await _collect(loop, "诊断", max_turns=max_turns)
+        assert (events[-1].stop_reason, events[-1].hit_turn_limit) == ("completed", False)
+        assert provider.recorded_tools[0]

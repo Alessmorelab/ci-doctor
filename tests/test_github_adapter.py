@@ -435,7 +435,7 @@ async def test_actions_bot_updates_safely_with_empty_model_vars(
     assert not list(tmp_path.rglob("*.jsonl"))
 
 
-@pytest.mark.parametrize("reason", ["length", "empty", "rerun", "moved"])
+@pytest.mark.parametrize("reason", ["length", "content_filter", "incomplete", "empty", "rerun", "moved"])
 async def test_never_post_partial_or_stale_diagnosis(http, monkeypatch, reason):
     monkeypatch.setenv("GITHUB_TOKEN", TOKEN)
     http.fixture()
@@ -448,7 +448,9 @@ async def test_never_post_partial_or_stale_diagnosis(http, monkeypatch, reason):
         monkeypatch,
         ScriptedTurn(
             text_chunks=[] if reason == "empty" else ["diagnosis"],
-            finish_reason="length" if reason == "length" else "stop",
+            finish_reason=(
+                reason if reason in ("length", "content_filter", "incomplete") else "stop"
+            ),
         ),
     )
     with pytest.raises(gh.GitHubError):
@@ -531,3 +533,18 @@ def test_failed_publish_restores_previous_fixture(http, monkeypatch, tmp_path):
     with pytest.raises(OSError, match="rename failed"):
         fetch(out)
     assert {p.name: p.read_text() for p in out.iterdir()} == {"ci.log": "previous"}
+
+
+async def test_turn_limited_diagnosis_is_posted_with_a_warning(http, monkeypatch, capsys):
+    """回归：轮数用尽时仍输出诊断，并向读者说明证据可能不完整"""
+    http.fixture()
+    model(
+        monkeypatch,
+        ScriptedTurn(tool_calls=[ToolCall(id="1", name="read_test_report", arguments={})]),
+        ScriptedTurn(text_chunks=["root cause"]),
+    )
+    await cli.run_cli(
+        None, "task", 2, None, github_run_url=URL, post_pr_comment=7, dry_run=True
+    )
+    output = capsys.readouterr().out
+    assert cli.TURN_LIMIT_NOTE in output and "root cause" in output

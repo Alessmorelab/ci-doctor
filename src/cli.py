@@ -64,6 +64,7 @@ def _load_dotenv(env_path: Path) -> None:
             os.environ.setdefault(key, value)
 
 
+TURN_LIMIT_NOTE = "注意：已达到最大推理轮数，以下结论仅基于已读取的证据，可能不完整。"
 DEFAULT_FIXTURE = Path("fixtures/case_01_timezone_bug")
 
 
@@ -258,13 +259,15 @@ async def run_cli(
                     raise github.GitHubError(
                         f"诊断未完成（{event.stop_reason}），取消评论。"
                     )
-                final = session.get_active_window()[1][-1].message
+                final = session.get_active_window()[1][-1].message.content
+                if event.hit_turn_limit and final.strip():
+                    final = f"{TURN_LIMIT_NOTE}\n\n{final}"
                 await asyncio.to_thread(
                     _finish_github,
                     owner,
                     name,
                     report,
-                    final.content,
+                    final,
                     token,
                     post or dry_run,
                     dry_run,
@@ -329,6 +332,8 @@ async def run_cli(
                 f"out={event.total_usage.output_tokens}, "
                 f"total={event.total_usage.total_tokens}"
             )
+            if event.hit_turn_limit:
+                console.print(f"[yellow]{TURN_LIMIT_NOTE}[/yellow]")
             console.print(f"[dim]Events saved to:  {event_log_path}[/dim]")
             console.print(f"[dim]Session saved to: {session_path}[/dim]")
 

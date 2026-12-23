@@ -4,7 +4,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from llm.provider import LLMProvider
-from llm.types import Message, TextDelta, TokenUsage, UsageUpdate
+from llm.types import FinishReason, Message, StreamDone, TextDelta, TokenUsage, UsageUpdate
 
 WORKFLOW_SYSTEM_PROMPT = """你是一名资深后端与 CI 故障诊断工程师。
 下面会一次性提供测试报告、CI 日志末尾片段和本次 git diff。请仅基于给定材料输出：
@@ -24,6 +24,7 @@ class FixedWorkflowResult(BaseModel):
     turns: int = 1
     tool_calls: int = 0
     tail_lines_included: int = 80
+    finish_reason: FinishReason = "stop"
 
 
 def read_tail_lines_with_numbers(log_path: Path, tail_lines: int = 80) -> str:
@@ -89,11 +90,14 @@ async def run_fixed_workflow(
 
     text_parts: list[str] = []
     usage = TokenUsage()
+    finish_reason: FinishReason = "incomplete"
     async for chunk in provider.stream(messages=messages, tools=[]):
         if isinstance(chunk, TextDelta):
             text_parts.append(chunk.delta)
         elif isinstance(chunk, UsageUpdate):
             usage = chunk.usage
+        elif isinstance(chunk, StreamDone):
+            finish_reason = chunk.finish_reason
 
     duration_ms = int((time.perf_counter() - start) * 1000)
     return FixedWorkflowResult(
@@ -102,4 +106,5 @@ async def run_fixed_workflow(
         usage=usage,
         duration_ms=duration_ms,
         tail_lines_included=tail_lines,
+        finish_reason=finish_reason,
     )

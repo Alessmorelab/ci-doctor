@@ -1,6 +1,8 @@
 import asyncio
 from types import SimpleNamespace
 
+import pytest
+
 from llm.provider import OpenAICompatibleProvider, to_openai_messages, to_openai_tools
 from llm.types import (
     Message,
@@ -206,3 +208,30 @@ async def test_provider_respects_cancel_event_mid_stream():
     assert isinstance(events[-1], StreamDone)
     assert events[-1].finish_reason == "cancelled"
     assert [ev.delta for ev in events if isinstance(ev, TextDelta)] == ["第一段"]
+
+
+@pytest.mark.parametrize(
+    ("raw_reason", "expected"),
+    [
+        ("content_filter", "content_filter"),
+        (None, "incomplete"),
+        ("insufficient_system_resource", "incomplete"),
+    ],
+)
+async def test_provider_never_reports_partial_output_as_stop(raw_reason, expected):
+    """回归：被审核截断、缺失或未知的结束原因不能归为 stop，也不发射可能残缺的工具调用"""
+    call = SimpleNamespace(
+        index=0,
+        id="call_0",
+        function=SimpleNamespace(name="get_git_diff", arguments="{}"),
+    )
+    chunks = [
+        _make_chunk(content="半截诊断", tool_calls=[call]),
+        _make_chunk(content="", finish_reason=raw_reason),
+    ]
+    provider = OpenAICompatibleProvider(
+        api_key="test-key", client=_FakeOpenAIClient(_FakeAsyncStream(chunks))
+    )
+    events = [ev async for ev in provider.stream([Message(role="user", content="hi")], [])]
+    assert not any(isinstance(ev, ToolCallEnd) for ev in events)
+    assert events[-1] == StreamDone(finish_reason=expected)

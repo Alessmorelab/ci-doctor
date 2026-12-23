@@ -140,7 +140,7 @@ class OpenAICompatibleProvider:
 
         # 按 tool_call 的 index 维护增量拼装缓冲区：index -> {"id", "name", "arguments"}
         tool_buffers: dict[int, dict[str, str]] = {}
-        finish_reason: str = "stop"
+        finish_reason: str | None = None
 
         try:
             async for chunk in response_stream:
@@ -207,6 +207,16 @@ class OpenAICompatibleProvider:
             yield StreamDone(finish_reason="length")
             return
 
+        # 只有明确的正常结束才算完整回答。被审核截断、缺失或未知的结束原因都不能归为 stop，
+        # 否则半截诊断会被当成最终结论（甚至发布到 PR）；此时的工具调用同样不可信，不发射。
+        if finish_reason not in ("stop", "tool_calls", "function_call"):
+            yield StreamDone(
+                finish_reason="content_filter"
+                if finish_reason == "content_filter"
+                else "incomplete"
+            )
+            return
+
         # 流结束：按 index 顺序发射完整的 ToolCallEnd
         for idx in sorted(tool_buffers.keys()):
             buf = tool_buffers[idx]
@@ -219,7 +229,7 @@ class OpenAICompatibleProvider:
 
         normalized_reason = (
             "tool_calls"
-            if tool_buffers or finish_reason == "tool_calls"
+            if tool_buffers or finish_reason != "stop"
             else "stop"
         )
         yield StreamDone(finish_reason=normalized_reason)
